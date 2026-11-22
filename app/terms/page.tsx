@@ -8,7 +8,7 @@ export default function TermsPage() {
       <div className="policy-container">
         <div className="policy-header">
           <h1>利用規約</h1>
-          <p className="policy-date">制定日: 2026年11月15日</p>
+          <p className="policy-date">制定日: 2026年11月15日 / 最終更新日: 2026年11月22日</p>
         </div>
 
         <p className="policy-intro">
@@ -24,7 +24,8 @@ export default function TermsPage() {
         <div className="policy-section">
           <h2>第2条（アカウント）</h2>
           <ul>
-            <li>利用者は、メールアドレス、Google アカウント、またはゲストとして本アプリを利用できます。</li>
+            <li>利用者は、Apple アカウント、Google アカウント、またはメールアドレスでアカウントを登録して本アプリを利用できます。</li>
+            <li>アカウントを登録しなくても、サンプルモードで架空の人物の分析結果を見ることができます。サンプルモードでは録音や設定の変更はできません。</li>
             <li>利用者は、自己の責任でアカウントの情報を管理するものとし、第三者に利用させてはなりません。</li>
             <li>13歳未満の方は、自分でアカウントを作ることはできません。お子さまの声や情報は、保護者である利用者が登録・録音してください。</li>
           </ul>
