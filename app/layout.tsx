@@ -1,14 +1,20 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Inter, Noto_Sans_JP } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 
 const inter = Inter({ subsets: ["latin"] });
+const notoSansJp = Noto_Sans_JP({
+  weight: ["400", "700", "900"],
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-jp",
+});
 
 export const metadata: Metadata = {
-  title: "WatchMe - AI音声分析プラットフォーム",
-  description: "音声×AIで「こころ」を可視化。子どもの発達障がい支援、メンタルヘルスケアに",
+  title: "WatchMe - いつもの会話から、こころの変化が見える",
+  description: "録音するだけ。AI が家族の会話を聞き取り、その日の出来事と、続けたときの変化を見えるようにするアプリです。診断ではなく、その子自身の「いつも」と比べます。",
   icons: {
     icon: [
       { url: '/images/favicon-16x16.png', sizes: '16x16', type: 'image/png' },
@@ -33,7 +39,7 @@ export default function RootLayout({
           rel="stylesheet"
         />
       </head>
-      <body className={inter.className}>
+      <body className={`${inter.className} ${notoSansJp.variable}`}>
         <Header />
         {children}
         <Footer />
