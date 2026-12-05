@@ -300,8 +300,8 @@ export default function Home() {
             <div className="lp-media-row">
               <Image src="/images/lp/app_spot.png" alt="夕食 24 分の録音の絵。中央の線より上に笑い・楽しい場面・褒める、下に叱責の絵文字が並び、後ろに声の強さの波。褒めるの絵文字から発言の吹き出し" width={2580} height={1452} className="lp-media" />
               <div className="lp-rows lp-rows-stack">
-                <div className="lp-rowc"><p className="lp-label">線より上　あたたかい出来事</p><p className="lp-bodyb">😄 笑い　👏 褒める　😊 楽しい場面</p></div>
-                <div className="lp-rowc"><p className="lp-label">線より下　きつい出来事</p><p className="lp-bodyb">😠 叱責　💢 口論　😢 泣く</p></div>
+                <div className="lp-rowc"><p className="lp-label">線より上　ポジティブな場面</p><p className="lp-bodyb">😄 笑い　👏 褒める　😊 楽しい場面</p></div>
+                <div className="lp-rowc"><p className="lp-label">線より下　ネガティブな場面</p><p className="lp-bodyb">😠 叱責　💢 口論　😢 泣く</p></div>
                 <div className="lp-rowc"><p className="lp-label">うしろの波</p><p className="lp-bodyb">その場の声の強さ</p></div>
                 <div className="lp-rowc"><p className="lp-label">絵文字を押すと</p><p className="lp-body">時刻、誰から誰へ、実際の言葉。その場面の音声も聞けます。</p></div>
               </div>
