@@ -10,7 +10,7 @@ export default function GuidePage() {
       <div className="policy-container">
         <div className="policy-header">
           <h1>使い方</h1>
-          <p className="policy-date">最終更新日: 2026年12月5日</p>
+          <p className="policy-date">最終更新日: 2026年12月6日</p>
         </div>
 
         <p className="policy-intro">
@@ -41,7 +41,10 @@ export default function GuidePage() {
           <h2>3. 使える時間</h2>
           <ul>
             <li>WatchMe は現在、アーリーアクセス期間中です。ただいま毎月 60 分まで、無料でご利用いただけます。30 分の録音なら 2 回分です。</li>
-            <li>残りの時間と、次に時間が戻る日は、録音の画面でご確認いただけます。</li>
+            <li>録音できる時間は、ご登録日から 1 か月ごとに 60 分に戻ります（毎月 1 日ではありません）。使わなかった分は、次の月に繰り越されません。</li>
+            <li>録音した長さの分だけ減ります。iPhone に保存した音声や動画を取り込んだ場合も同じです。</li>
+            <li>録音中に残りの時間がなくなると、そこで録音が止まります。それまでに録音した分は分析されます。</li>
+            <li>残りの時間と、次に 60 分に戻る日は、録音の画面でご確認いただけます。</li>
             <li>ご利用枠の追加につきましては、準備が整い次第ご案内いたします。</li>
           </ul>
         </div>

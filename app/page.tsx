@@ -527,7 +527,7 @@ export default function Home() {
                 <h3 className="lp-h3">1 クレジット ＝ 録音 1 分</h3>
                 <p className="lp-body">フリーは、30 分の録音 2 回分。まず試すための枠です。</p>
                 <p className="lp-body">スタンダードは、1 日 20 分を 30 日続けられる枠です。</p>
-                <p className="lp-note">使ったクレジットは、1 か月ごとに元の数に戻ります。使い切っても、記録はいつでも見られます。</p>
+                <p className="lp-note">クレジットは、ご登録日から 1 か月ごとに、プランの数に戻ります（毎月 1 日ではありません）。使わなかった分は、次の月に繰り越されません。使い切っても、記録はいつでも見られます。</p>
               </div>
             </div>
             <div className="lp-rows">

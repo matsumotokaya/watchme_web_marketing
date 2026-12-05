@@ -8,7 +8,7 @@ export default function TermsPage() {
       <div className="policy-container">
         <div className="policy-header">
           <h1>利用規約</h1>
-          <p className="policy-date">制定日: 2026年11月15日 / 最終更新日: 2026年12月5日</p>
+          <p className="policy-date">制定日: 2026年11月15日 / 最終更新日: 2026年12月6日</p>
         </div>
 
         <p className="policy-intro">
@@ -52,7 +52,7 @@ export default function TermsPage() {
 
         <div className="policy-section">
           <h2>第6条（料金と利用の制限）</h2>
-          <p>本アプリは、現在無料で提供しています。当社は、サービスを安定して提供するため、1回の録音の長さと、1か月に録音できる時間に上限を設けています。上限と残りの時間は、アプリ内に表示します。上限は変更することがあります。有料の機能を設ける場合は、事前にお知らせします。</p>
+          <p>本アプリは、現在無料で提供しています。当社は、サービスを安定して提供するため、1回の録音の長さと、1か月に録音できる時間に上限を設けています。1か月は利用者がアカウントを登録した日から数え、1か月ごとに上限の時間まで戻ります。使わなかった時間は繰り越しません。上限と残りの時間は、アプリ内に表示します。上限は変更することがあります。有料の機能を設ける場合は、事前にお知らせします。</p>
         </div>
 
         <div className="policy-section">
