@@ -9,11 +9,11 @@ export default function PrivacyPage() {
       <div className="policy-container">
         <div className="policy-header">
           <h1>プライバシーポリシー</h1>
-          <p className="policy-date">最終更新日: 2026年11月22日</p>
+          <p className="policy-date">最終更新日: 2026年12月5日</p>
         </div>
 
         <p className="policy-intro">
-          WatchMe Team（以下「当社」といいます）は、本アプリケーション（以下「本アプリ」といいます）および本ウェブサイト（https://hey-watch.me）におけるユーザーの個人情報の取扱いについて、以下のとおりプライバシーポリシー（以下「本ポリシー」といいます）を定めます。
+          WatchMe Team（以下「当社」といいます）は、本アプリケーション（分析結果のレポートを表示するサイト https://app.hey-watch.me を含みます。以下「本アプリ」といいます）および本ウェブサイト（https://hey-watch.me）におけるユーザーの個人情報の取扱いについて、以下のとおりプライバシーポリシー（以下「本ポリシー」といいます）を定めます。
         </p>
 
         <div className="policy-section">
@@ -22,21 +22,23 @@ export default function PrivacyPage() {
 
           <p><strong>【アカウント情報】</strong></p>
           <ul>
-            <li>メールアドレス（Google アカウントでログインした場合は、Google から受け取るもの）</li>
+            <li>メールアドレス（Apple または Google のアカウントでログインした場合は、各社から受け取るもの。Apple の「メールを非公開」を選んだ場合は、Apple が発行する転送用のアドレス）</li>
             <li>パスワード（メールアドレスで登録した場合。暗号化して保存）</li>
             <li>ユーザー名・プロフィール画像（任意）</li>
           </ul>
 
           <p><strong>【分析対象（お子さまなど）の情報】</strong></p>
           <ul>
-            <li>名前、年齢、性別、メモなど、利用者が登録した情報（任意）</li>
+            <li>名前、生年月日・年齢、性別、メモ、ご家族などまわりの人の呼び名と関係、よく過ごす場所など、利用者が登録した情報（任意）</li>
           </ul>
 
           <p><strong>【録音と分析のデータ】</strong></p>
           <ul>
             <li>iPhone で録音した音声、および利用者が取り込んだ動画・音声ファイルの音声</li>
             <li>録音日時とタイムゾーン</li>
-            <li>音声から作る文字起こし、会話の指標（話した量・速さ・間など）、声の特徴、周囲の音、出来事（叱る・褒める・笑う などの回数）、分析の文章</li>
+            <li>音声から作る文字起こし、会話の指標（話した量・速さ・間など）、声の特徴、周囲の音、場面ごとの記録（誰が誰に、どんな調子で話したか）、出来事（叱る・褒める・笑う などの回数）、分析の文章</li>
+            <li>アプリが出す確認の質問への回答、利用者が書いたコメント</li>
+            <li>録音した時間（利用できる量の管理のため）</li>
             <li>デバイスの識別情報、プッシュ通知のための識別子</li>
           </ul>
           <p>録音には、利用者本人のほか、ご家族やお子さまなど、その場にいる方の声が含まれます。</p>
@@ -54,7 +56,9 @@ export default function PrivacyPage() {
           <ul>
             <li>録音の分析と、その結果の表示（日ごとの変化、出来事の回数など）</li>
             <li>数えた出来事の場面の再生（「録音の音声を残す」の項目のとおり）</li>
-            <li>分析が終わったことなどのお知らせ</li>
+            <li>分析が終わったことなどのお知らせ（プッシュ通知、アプリ内のお知らせ）</li>
+            <li>登録やアカウントの削除など、サービスに関する大切なお知らせのメール</li>
+            <li>利用できる録音時間の管理</li>
             <li>ユーザーサポートの提供</li>
             <li>本アプリの改善（研究への協力に同意した方の音声については、「研究への協力」の項目のとおり）</li>
             <li>利用規約違反への対応</li>
@@ -111,13 +115,13 @@ export default function PrivacyPage() {
 
           <p><strong>【Google（Gemini API）】</strong></p>
           <ul>
-            <li>録音を聞いての、場面・話している人・出来事の記録（音声、文字起こし、声の測定値、登録された分析対象の情報を送ります）</li>
+            <li>録音を聞いての、場面・話している人・出来事の記録と、文字起こしの予備（音声、文字起こし、声の測定値、登録された分析対象の情報を送ります）</li>
             <li>プライバシーポリシー: <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">https://policies.google.com/privacy</a></li>
           </ul>
 
           <p><strong>【OpenAI（API）】</strong></p>
           <ul>
-            <li>分析の文章（文字起こし、上の記録、登録された分析対象の情報を送ります。音声は送りません）</li>
+            <li>分析の文章、記録の整理、確認の質問の作成（文字起こし、上の記録、登録された分析対象の情報を送ります。音声は送りません）</li>
             <li>プライバシーポリシー: <a href="https://openai.com/policies/privacy-policy" target="_blank" rel="noopener noreferrer">https://openai.com/policies/privacy-policy</a></li>
           </ul>
 
@@ -131,6 +135,18 @@ export default function PrivacyPage() {
           <ul>
             <li>ログインとデータベース、アーリーアクセスのお申し込みの保存</li>
             <li>プライバシーポリシー: <a href="https://supabase.com/privacy" target="_blank" rel="noopener noreferrer">https://supabase.com/privacy</a></li>
+          </ul>
+
+          <p><strong>【Resend】</strong></p>
+          <ul>
+            <li>登録やアカウントの削除などをお知らせするメールの送信（メールアドレスを送ります）</li>
+            <li>プライバシーポリシー: <a href="https://resend.com/legal/privacy-policy" target="_blank" rel="noopener noreferrer">https://resend.com/legal/privacy-policy</a></li>
+          </ul>
+
+          <p><strong>【Apple・Google】</strong></p>
+          <ul>
+            <li>ログイン（Apple でサインイン、Google でログイン）と、プッシュ通知の配信（Apple）</li>
+            <li>プライバシーポリシー: <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener noreferrer">https://www.apple.com/legal/privacy/</a></li>
           </ul>
 
           <p>本ウェブサイトは、以下の外部サービスを利用しています。</p>
@@ -149,14 +165,9 @@ export default function PrivacyPage() {
         </div>
 
         <div className="policy-section">
-          <h2>6. Cookieの使用</h2>
-          <p>本アプリでは、サービス向上のため、Cookie および類似技術を使用することがあります。</p>
-          <ul>
-            <li>セッション管理</li>
-            <li>ユーザー設定の保存</li>
-            <li>利用状況の分析</li>
-          </ul>
-          <p>ユーザーは、デバイスの設定により Cookie を無効にすることができますが、一部の機能が利用できなくなる場合があります。</p>
+          <h2>6. Cookie などの使用</h2>
+          <p>iPhone のアプリは Cookie を使いません。レポートを表示するサイト（https://app.hey-watch.me）は、ログインの状態を保つために、ブラウザの保存領域（Cookie に類する技術）を使います。</p>
+          <p>本アプリと本ウェブサイトは、広告のため、または利用状況を分析するための Cookie を使っていません。</p>
         </div>
 
         <div className="policy-section">
@@ -172,6 +183,7 @@ export default function PrivacyPage() {
             <li>協力した場合: 録音した音声を研究用の保管場所に残し、本アプリの分析の改善（精度の確認や、分析に使うモデルの評価・学習）のためだけに使います。外部に提供したり、公開したりしません</li>
             <li>協力しない場合: 音声は分析が終わってから3日で削除します</li>
             <li>取りやめた場合: それまでに保管した音声を削除します（同じ分析対象を共有している別のアカウントが協力している場合、その分析対象の音声は残ります）</li>
+            <li>アカウントや分析対象を削除したときも、保管した音声を削除します</li>
             <li>いつ、どの内容に同意したかを記録します</li>
           </ul>
         </div>
