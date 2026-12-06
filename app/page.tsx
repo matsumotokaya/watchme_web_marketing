@@ -49,11 +49,15 @@ const DATA = [
 ];
 
 const FAQ = [
+  { q: '会話の録音を、誰かに聞かれることはありますか。', a: 'ありません。分析は AI が自動で行い、その過程で人が録音を聞くことはありません。ほかの利用者からも聞けません。聞けるのは、ご本人と、共有に招待した方だけです。「研究への協力」（任意）を選んだ場合に限り、分析の改善のために録音を確認することがあります。' },
+  { q: '録音データは、どのように扱われますか。', a: '分析が終わると削除します。エラーなどに備えて 3 日間だけ保持し、その後、自動的に削除します。あとから聞き返したい方は、録音を残す設定にすることもできます（任意）。' },
+  { q: '録音に、マイクなどの機器は必要ですか。', a: '必要ありません。アプリのボタンを押すだけで、お使いの iPhone のマイクで録音できます。' },
+  { q: 'どのような人が使うアプリですか。', a: 'コミュニケーションや学習、家庭や学校での過ごし方に困りごとがあるとき、まず状況を見えるようにするために使えます。ふだんのコミュニケーションを見直したり、課題に気づいたりするためにも使えるので、どなたでもお使いいただけます。' },
+  { q: '子ども向けのアプリですか。', a: 'お子さまに限りません。配偶者やご家族、友人やパートナーなど、同意のある関係であれば、ぜひお使いください。プライバシーに関わる分析ですので、録音には、その場にいる方の同意が必要です。' },
+  { q: 'これは診断ですか。', a: '診断ではありません。あくまで、起きたことを記録していくものです。結果として、専門家に相談するときの手がかりになることはありますが、診断そのものではありませんので、ご注意ください。' },
   { q: 'きょうだいがいても使えますか。', a: '使えます。声は「本人」「大人」「ほかの子ども」に分けて記録します。' },
   { q: 'テレビがついていても大丈夫ですか。', a: 'テレビや動画の笑い声は、出来事として数えません。ふだんの食卓のままで構いません。' },
   { q: 'AI が間違えることはありますか。', a: 'あります。回数は、傾向を見るための目安です。確認カードに答えると、数え直します。' },
-  { q: '録音中に、スマホは使えますか。', a: '使えます。ほかのアプリを使っていても、画面を閉じても、録音は続きます。' },
-  { q: 'かんしゃくやぐずりも、数えられますか。', a: '泣く、言い合いは数えます。かんしゃく、ぐずりなどは、順次加えていきます。' },
   { q: '合わなかったら、やめられますか。', a: '設定から、いつでもアカウントを削除できます。記録も一緒に消えます。' },
 ];
 
@@ -438,42 +442,33 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Pricing */}
+        {/* Pricing: free only for now; the paid plan is not announced with a price (docs/release.md) */}
         <section className="lp-section" id="pricing">
           <div className="lp-container">
             <div className="lp-head">
-              <p className="lp-eyebrow">料金（予定）</p>
-              <h2 className="lp-title">無料で始めて、続けるなら月額 980 円</h2>
+              <p className="lp-eyebrow">料金</p>
+              <h2 className="lp-title">無料でお使いいただけます</h2>
             </div>
-            <div className="lp-plans">
+            <div className="lp-plans lp-plans-one">
               <div className="lp-plan">
                 <p className="lp-label">フリー</p>
                 <p className="lp-price"><span className="lp-num">0</span><span className="lp-unit">円</span></p>
                 <div className="lp-plan-rule" />
-                <h3 className="lp-h3">毎月 60 クレジット</h3>
-                <p className="lp-body">録音 1 時間分</p>
-              </div>
-              <div className="lp-plan lp-plan-dark">
-                <p className="lp-label">スタンダード</p>
-                <p className="lp-price"><span className="lp-num">980</span><span className="lp-unit">円／月</span></p>
-                <div className="lp-plan-rule" />
-                <h3 className="lp-h3">毎月 600 クレジット</h3>
-                <p className="lp-body">録音 10 時間分</p>
+                <h3 className="lp-h3">毎月 60 分の録音</h3>
+                <p className="lp-body">30 分の録音 2 回分</p>
               </div>
               <div className="lp-plan-note">
-                <h3 className="lp-h3">1 クレジット ＝ 録音 1 分</h3>
-                <p className="lp-body">フリーは、30 分の録音 2 回分。まず試すための枠です。</p>
-                <p className="lp-body">スタンダードは、1 日 20 分を 30 日続けられる枠です。</p>
-                <p className="lp-note">クレジットは、ご登録日から 1 か月ごとに、プランの数に戻ります（毎月 1 日ではありません）。使わなかった分は、次の月に繰り越されません。使い切っても、記録はいつでも見られます。</p>
+                <h3 className="lp-h3">続けて使いたい方へ</h3>
+                <p className="lp-body">継続的に使いたい方のためのサブスクリプションを準備中です。</p>
+                <p className="lp-note">録音できる時間は、ご登録日から 1 か月ごとに 60 分に戻ります（毎月 1 日ではありません）。使わなかった分は、次の月に繰り越されません。使い切っても、記録はいつでも見られます。動画や音声の取り込みも、同じように数えます。</p>
               </div>
             </div>
             <div className="lp-rows">
               <div className="lp-row">
-                <h3 className="lp-rowk lp-rowk-xl">どちらのプランでも</h3>
-                <p className="lp-rowv">録音の絵、1 日の要約、週や月のレポート、共有。機能はすべて同じです。</p>
+                <h3 className="lp-rowk lp-rowk-xl">使える機能</h3>
+                <p className="lp-rowv">録音の絵、1 日の要約、週や月のレポート、共有。すべての機能をお使いいただけます。</p>
               </div>
             </div>
-            <p className="lp-note">料金とプランは予定で、変更になる場合があります。動画や音声の取り込みも、1 分で 1 クレジットです。</p>
           </div>
         </section>
 
@@ -509,7 +504,7 @@ export default function Home() {
                 <p className="lp-eyebrow">事業者の方へ　WATCHME BUSINESS</p>
                 <h2 className="lp-title">医療・福祉・教育の<br />現場でも使える</h2>
               </div>
-              <p className="lp-body">児童精神科や小児科、ソーシャルワーカー、児童発達支援・放課後等デイサービス、学校。支援にたずさわる方へのプランをご用意しています。</p>
+              <p className="lp-body">児童精神科や小児科、ソーシャルワーカー、児童発達支援・放課後等デイサービス、学校。支援にたずさわる方にもお使いいただけます。導入については、ご相談ください。</p>
               <div className="lp-rows">
                 <div className="lp-row"><h3 className="lp-rowk">共有</h3><p className="lp-rowv">保護者から共有を受けたお子さんの記録を、ご自分のアカウントで見られます。</p></div>
                 <div className="lp-row"><h3 className="lp-rowk">面談・支援</h3><p className="lp-rowv">保護者との面談や、支援を振り返るときの材料に。</p></div>

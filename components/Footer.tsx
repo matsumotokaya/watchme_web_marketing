@@ -26,6 +26,7 @@ export default function Footer() {
             <div className="link-group">
               <h4>製品</h4>
               <Link href="/#features">WatchMe とは</Link>
+              <Link href="/guide/">使い方</Link>
               <Link href="/#privacy">録音データの扱い</Link>
               <Link href="/#faq">よくある質問</Link>
               <Link href="/#pricing">料金</Link>
@@ -34,6 +35,7 @@ export default function Footer() {
             <div className="link-group">
               <h4>企業</h4>
               <Link href="/company/">私たちの考え</Link>
+              <Link href="/about/">会社概要</Link>
               <Link href="/privacy/">プライバシーポリシー</Link>
               <Link href="/terms/">利用規約</Link>
               <Link href="/contact/">お問い合わせ</Link>

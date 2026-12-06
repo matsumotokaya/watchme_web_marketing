@@ -82,8 +82,8 @@ export default function Header() {
         {/* Desktop Menu */}
         <div className="nav-menu">
           <Link href="/#features" className="nav-link">WatchMe とは</Link>
-          <Link href="/#pricing" className="nav-link">料金</Link>
           <Link href="/#faq" className="nav-link">よくある質問</Link>
+          <Link href="/#pricing" className="nav-link">料金</Link>
           <Link href="/#business" className="nav-link">事業者の方へ</Link>
           <Link href="/company/" className="nav-link">私たちの考え</Link>
         </div>
@@ -150,11 +150,11 @@ export default function Header() {
             <Link href="/#features" className="mobile-nav-link" onClick={closeMobileMenu}>
               WatchMe とは
             </Link>
-            <Link href="/#pricing" className="mobile-nav-link" onClick={closeMobileMenu}>
-              料金
-            </Link>
             <Link href="/#faq" className="mobile-nav-link" onClick={closeMobileMenu}>
               よくある質問
+            </Link>
+            <Link href="/#pricing" className="mobile-nav-link" onClick={closeMobileMenu}>
+              料金
             </Link>
             <Link href="/#business" className="mobile-nav-link" onClick={closeMobileMenu}>
               事業者の方へ
