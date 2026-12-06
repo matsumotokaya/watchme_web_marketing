@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import AppDownload from './AppDownload';
 import Image from 'next/image';
 import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
@@ -161,6 +162,9 @@ export default function Header() {
             <Link href="/company/" className="mobile-nav-link" onClick={closeMobileMenu}>
               私たちの考え
             </Link>
+            <div className="mobile-menu-download" onClick={closeMobileMenu}>
+              <AppDownload tone="dark" qr={false} />
+            </div>
           </div>
         </div>,
         document.body

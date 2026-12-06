@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import AppDownload from './AppDownload';
 import Image from 'next/image';
 
 export default function Footer() {
@@ -17,6 +18,9 @@ export default function Footer() {
               />
             </div>
             <p>いつもの会話から、こころの変化が見える。</p>
+            <div className="footer-download">
+              <AppDownload tone="dark" qr={false} />
+            </div>
           </div>
           <div className="footer-links">
             <div className="link-group">

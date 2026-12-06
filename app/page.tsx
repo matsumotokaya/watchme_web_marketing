@@ -2,7 +2,7 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import HeroParallax from '@/components/HeroParallax';
+import AppDownload from '../components/AppDownload';
 import { useState } from 'react';
 import './lp.css';
 
@@ -108,82 +108,20 @@ export default function Home() {
 
   return (
     <main>
-      <HeroParallax />
-      {/* Hero Section (key visual: unchanged) */}
-      <section className="hero">
-        <div className="hero-bg-layers">
-          <div className="hero-bg-layer hero-bg-blue"></div>
-          <div className="hero-bg-layer hero-bg-green"></div>
-          <div className="hero-bg-layer hero-bg-yellow"></div>
-        </div>
-
-        <div className="hero-person-blue-layer">
-          <Image
-            src="/images/hero_people_002.png"
-            alt=""
-            className="hero-person-blue-image"
-            width={400}
-            height={600}
-          />
-        </div>
-
-        <div className="hero-person-green-layer">
-          <Image
-            src="/images/hero_people_003.png"
-            alt=""
-            className="hero-person-green-image"
-            width={400}
-            height={600}
-          />
-        </div>
-
-        <div className="hero-logo hero-logo-top">
-          <Image src="/images/symbol_wire_001.svg" alt="" width={200} height={200} />
-        </div>
-        <div className="hero-logo hero-logo-middle">
-          <Image src="/images/symbol_001.svg" alt="WatchMe" width={200} height={200} />
-        </div>
-        <div className="hero-logo hero-logo-bottom">
-          <Image src="/images/symbol_wire_001.svg" alt="" width={200} height={200} />
-        </div>
-
-        <div className="hero-device-layer">
-          <Image
-            src="/images/hero_device_001.png"
-            alt=""
-            className="hero-device-image"
-            width={400}
-            height={600}
-          />
-          <Image src="/images/heart_purple_front_001.png" alt="" className="hero-device-icon hero-device-icon-1" width={160} height={160} />
-          <Image src="/images/heart_purple_front_001.png" alt="" className="hero-device-icon hero-device-icon-2" width={80} height={80} />
-          <Image src="/images/heart_purple_front_001.png" alt="" className="hero-device-icon hero-device-icon-3" width={240} height={240} />
-        </div>
-
-        <div className="hero-content-layer">
-          <div className="hero-container">
-            <div className="hero-content">
-              <h1 className="hero-title">WatchMe | ウォッチミー</h1>
-              <p className="hero-description">
-                いつもの会話から、こころの変化が見える。<br />
-                録音するだけで、その日の出来事と、続けたときの変化がわかるアプリ
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
       <div className="lp">
-        {/* Intro */}
-        <section className="lp-section lp-intro">
-          <div className="lp-container">
-            <p className="lp-eyebrow">保護者のみなさまへ</p>
-            <h2 className="lp-display">いつもの会話から、<br />こころの変化が見える。</h2>
-            <p className="lp-body lp-narrow">
-              録音するだけ。AI が家族の会話を聞き取り、その日の出来事と、続けたときの変化を見えるようにするアプリです。
-            </p>
-            <div className="lp-pills">
-              <span className="lp-pill-o">iPhone・Android・タブレット対応</span>
+        {/* Hero: the look of the onboarding (white paper, heavy type, the family on the green hill) */}
+        <section className="lp-hero">
+          <div className="lp-hero-inner">
+            <div className="lp-hero-copy">
+              <p className="lp-eyebrow">保護者のみなさまへ</p>
+              <h1 className="lp-display"><span>いつもの会話から、</span><span>こころの変化が</span><span>見える。</span></h1>
+              <p className="lp-body lp-narrow">
+                録音するだけ。AI が家族の会話を聞き取り、その日の出来事と、続けたときの変化を見えるようにする iPhone アプリです。
+              </p>
+              <AppDownload onNotify={() => setIsModalOpen(true)} />
+            </div>
+            <div className="lp-hero-art" aria-hidden="true">
+              <Image src="/images/lp/hero_family.png" alt="" width={960} height={1200} className="lp-hero-photo" priority />
             </div>
           </div>
         </section>
@@ -471,21 +409,20 @@ export default function Home() {
           <div className="lp-container">
             <div className="lp-head">
               <p className="lp-eyebrow">対応デバイス</p>
-              <h2 className="lp-title">いつものスマホでも、タブレットでも使える</h2>
+              <h2 className="lp-title">いつもの iPhone で使える</h2>
             </div>
             <div className="lp-devices">
               <div className="lp-device">
                 <div className="lp-device-visual lp-device-app">
-                  <Image src="/images/lp/app_tablet.png" alt="タブレット版の画面" width={2312} height={1632} className="lp-device-tablet" />
-                  <Image src="/images/lp/app_home.png" alt="スマートフォン版のホーム画面" width={1263} height={2640} className="lp-device-phone" />
+                  <Image src="/images/lp/app_home.png" alt="iPhone 版のホーム画面" width={1263} height={2640} className="lp-device-phone" />
+                  <Image src="/images/lp/app_record.png" alt="iPhone 版の録音中の画面" width={1263} height={1690} className="lp-device-phone" />
                 </div>
                 <h3 className="lp-h3">WatchMe アプリ</h3>
                 <div className="lp-pills">
                   <span className="lp-pill-o">iPhone</span>
-                  <span className="lp-pill-o">Android</span>
-                  <span className="lp-pill-o">タブレット</span>
                 </div>
                 <p className="lp-body">画面を閉じても、ロック中も録音は続きます。撮りためた動画や、音声ファイルからも分析できます。</p>
+                <p className="lp-note">Android 版は準備中です。しばらくお待ちください。</p>
               </div>
               <div className="lp-device">
                 <div className="lp-device-visual">
@@ -549,7 +486,7 @@ export default function Home() {
                 <h2 className="lp-title">サンプルから、<br />見てみませんか</h2>
               </div>
               <div className="lp-rows">
-                <div className="lp-row"><p className="lp-rown">1</p><p className="lp-rowv">アプリを入れる（App Store・Google Play で公開予定）</p></div>
+                <div className="lp-row"><p className="lp-rown">1</p><p className="lp-rowv">iPhone にアプリを入れる（App Store で近日公開）</p></div>
                 <div className="lp-row"><p className="lp-rown">2</p><p className="lp-rowv">サンプルモードで、架空の記録を見る（登録不要）</p></div>
                 <div className="lp-row"><p className="lp-rown">3</p><p className="lp-rowv">家族にひとこと伝えて、最初の 1 回を録る（無料）</p></div>
               </div>
@@ -574,7 +511,7 @@ export default function Home() {
               </div>
               <p className="lp-body">児童精神科や小児科、ソーシャルワーカー、児童発達支援・放課後等デイサービス、学校。支援にたずさわる方へのプランをご用意しています。</p>
               <div className="lp-rows">
-                <div className="lp-row"><h3 className="lp-rowk">タブレット</h3><p className="lp-rowv">担当するお子さんの記録を、1 つの画面で見られます。</p></div>
+                <div className="lp-row"><h3 className="lp-rowk">共有</h3><p className="lp-rowv">保護者から共有を受けたお子さんの記録を、ご自分のアカウントで見られます。</p></div>
                 <div className="lp-row"><h3 className="lp-rowk">面談・支援</h3><p className="lp-rowv">保護者との面談や、支援を振り返るときの材料に。</p></div>
               </div>
               <div className="lp-cta">
@@ -583,7 +520,7 @@ export default function Home() {
               <p className="lp-note">ご家庭の記録が、事業者に自動で伝わることはありません。診断や治療のためのものではありません。</p>
             </div>
             <div className="lp-business-img">
-              <Image src="/images/lp/app_tablet.png" alt="タブレット版の画面。分析対象の一覧と、選んだ子どもの 30 日間の集計と推移" width={2312} height={1632} />
+              <Image src="/images/lp/report_print.png" alt="印刷用のレポート。月ごとの出来事の推移" width={1780} height={1834} />
             </div>
           </div>
         </section>
