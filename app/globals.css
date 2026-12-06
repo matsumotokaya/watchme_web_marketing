@@ -663,7 +663,7 @@ body > main {
 }
 
 .logo-image {
-    height: 70px;
+    height: 50px;
     width: auto;
     transition: all var(--transition-base);
     position: relative;
@@ -2180,7 +2180,7 @@ body > main {
 
     /* Mobile: ロゴサイズ調整 */
     .nav-logo .logo-image {
-        height: 55px;
+        height: 50px;
         top: 5px;
     }
     
