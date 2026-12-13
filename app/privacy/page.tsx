@@ -9,7 +9,7 @@ export default function PrivacyPage() {
       <div className="policy-container">
         <div className="policy-header">
           <h1>プライバシーポリシー</h1>
-          <p className="policy-date">最終更新日: 2026年12月5日</p>
+          <p className="policy-date">最終更新日: 2026年12月13日</p>
         </div>
 
         <p className="policy-intro">
@@ -115,13 +115,13 @@ export default function PrivacyPage() {
 
           <p><strong>【Google（Gemini API）】</strong></p>
           <ul>
-            <li>録音を聞いての、場面・話している人・出来事の記録と、文字起こしの予備（音声、文字起こし、声の測定値、登録された分析対象の情報を送ります）</li>
+            <li>文字起こしの予備（ElevenLabs で文字起こしができないときに、音声を送ります）</li>
             <li>プライバシーポリシー: <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">https://policies.google.com/privacy</a></li>
           </ul>
 
           <p><strong>【OpenAI（API）】</strong></p>
           <ul>
-            <li>分析の文章、記録の整理、確認の質問の作成（文字起こし、上の記録、登録された分析対象の情報を送ります。音声は送りません）</li>
+            <li>録音を聞いての、場面・話している人・やりとり・声や音の記録と、分析の文章、確認の質問の作成（音声、文字起こし、声の測定値、登録された分析対象の情報を送ります）</li>
             <li>プライバシーポリシー: <a href="https://openai.com/policies/privacy-policy" target="_blank" rel="noopener noreferrer">https://openai.com/policies/privacy-policy</a></li>
           </ul>
 
