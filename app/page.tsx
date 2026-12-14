@@ -454,13 +454,13 @@ export default function Home() {
                 <p className="lp-label">フリー</p>
                 <p className="lp-price"><span className="lp-num">0</span><span className="lp-unit">円</span></p>
                 <div className="lp-plan-rule" />
-                <h3 className="lp-h3">毎月 60 分の録音</h3>
+                <h3 className="lp-h3">ご登録時に 60 分の録音</h3>
                 <p className="lp-body">30 分の録音 2 回分</p>
               </div>
               <div className="lp-plan-note">
                 <h3 className="lp-h3">続けて使いたい方へ</h3>
                 <p className="lp-body">継続的に使いたい方のためのサブスクリプションを準備中です。</p>
-                <p className="lp-note">録音できる時間は、ご登録日から 1 か月ごとに 60 分に戻ります（毎月 1 日ではありません）。使わなかった分は、次の月に繰り越されません。使い切っても、記録はいつでも見られます。動画や音声の取り込みも、同じように数えます。</p>
+                <p className="lp-note">無料の 60 分は、ご登録時に一度だけお使いいただける時間です（毎月は戻りません）。使い切っても、記録はいつでも見られます。動画や音声の取り込みも、同じように数えます。</p>
               </div>
             </div>
             <div className="lp-rows">
