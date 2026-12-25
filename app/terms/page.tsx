@@ -8,7 +8,7 @@ export default function TermsPage() {
       <div className="policy-container">
         <div className="policy-header">
           <h1>利用規約</h1>
-          <p className="policy-date">制定日: 2026年11月15日 / 最終更新日: 2026年12月14日</p>
+          <p className="policy-date">制定日: 2026年11月15日 / 最終更新日: 2026年12月25日</p>
         </div>
 
         <p className="policy-intro">
@@ -47,7 +47,7 @@ export default function TermsPage() {
 
         <div className="policy-section">
           <h2>第5条（データの取扱い）</h2>
-          <p>当社は、利用者のデータをプライバシーポリシーに従って取り扱います。音声の保存期間、外部サービスへの送信、研究への協力（任意）、アカウントの削除については、プライバシーポリシーに定めるとおりとします。</p>
+          <p>当社は、利用者のデータをプライバシーポリシーに従って取り扱います。音声の保存期間、外部サービスへの送信、以前の研究協力の取りやめ、アカウントの削除については、プライバシーポリシーに定めるとおりとします。</p>
         </div>
 
         <div className="policy-section">
