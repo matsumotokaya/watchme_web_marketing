@@ -163,7 +163,7 @@ export default function Header() {
               私たちの考え
             </Link>
             <div className="mobile-menu-download" onClick={closeMobileMenu}>
-              <AppDownload tone="dark" qr={false} />
+              <AppDownload qr={false} />
             </div>
           </div>
         </div>,

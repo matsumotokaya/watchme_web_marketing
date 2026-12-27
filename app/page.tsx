@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import AppDownload, { AppStoreBadge } from '../components/AppDownload';
+import AppDownload from '../components/AppDownload';
 import './lp.css';
 
 const SCENES = [
@@ -383,7 +383,6 @@ export default function Home() {
                   <span className="lp-pill-o">iPhone</span>
                 </div>
                 <p className="lp-body">画面を閉じても、ロック中も録音は続きます。撮りためた動画や、音声ファイルからも分析できます。</p>
-                <p className="lp-note">Android 版は準備中です。しばらくお待ちください。</p>
               </div>
               <div className="lp-device">
                 <div className="lp-device-visual">
@@ -443,7 +442,7 @@ export default function Home() {
                 <div className="lp-row"><p className="lp-rown">3</p><p className="lp-rowv">家族にひとこと伝えて、最初の 1 回を録る（無料）</p></div>
               </div>
               <div className="lp-cta">
-                <AppStoreBadge />
+                <AppDownload qr={false} />
                 <Link href="/contact/" className="lp-btn-o">お問い合わせ</Link>
               </div>
             </div>

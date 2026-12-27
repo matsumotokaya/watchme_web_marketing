@@ -1,28 +1,26 @@
 import Image from 'next/image';
 import { APP_STORE_URL } from '../lib/app';
 
-export function AppStoreBadge() {
+export default function AppDownload({ qr = true }: { qr?: boolean }) {
   return (
-    <a href={APP_STORE_URL} target="_blank" rel="noopener noreferrer" className="app-dl-badge">
-      <Image src="/images/app-store-badge.svg" alt="App Store からダウンロード" width={147} height={54} />
-    </a>
-  );
-}
-
-export default function AppDownload({ tone = 'light', qr = true }: {
-  tone?: 'light' | 'dark';
-  qr?: boolean;
-}) {
-  return (
-    <div className={`app-dl app-dl-${tone}`}>
-      <div className="app-dl-main">
-        <AppStoreBadge />
-        <p className="app-dl-note">iPhone 版を配信中です。Android 版は準備中です。</p>
+    <div className="app-dl">
+      <div className="app-dl-buttons">
+        <a href={APP_STORE_URL} target="_blank" rel="noopener noreferrer" className="app-dl-badge">
+          <Image src="/images/app-store-badge.svg" alt="App Store からダウンロード" width={147} height={54} />
+        </a>
+        <button type="button" className="app-dl-android" disabled>
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M17.6 9.48 19.44 6.3a.63.63 0 1 0-1.09-.63l-1.86 3.22a11.9 11.9 0 0 0-8.98 0L5.65 5.67a.63.63 0 1 0-1.09.63L6.4 9.48A11.14 11.14 0 0 0 .5 19h23a11.14 11.14 0 0 0-5.9-9.52Z" />
+            <g fill="var(--android-bg)"><circle cx="6.8" cy="14.6" r="1.1" /><circle cx="17.2" cy="14.6" r="1.1" /></g>
+          </svg>
+          <span>Android 版<small>準備中</small></span>
+        </button>
       </div>
       {qr && (
-        <div className="app-dl-qr">
-          <Image src="/images/app-store-qr.svg" alt="WatchMe の App Store ページを開く QR コード" width={112} height={112} />
-        </div>
+        <aside className="app-dl-qr">
+          <Image src="/images/app-store-qr.svg" alt="WatchMe の App Store ページを開く QR コード" width={96} height={96} />
+          <p>iPhone のカメラで<br />QRコードを読み取ると、<br />App Store が開きます。</p>
+        </aside>
       )}
     </div>
   );

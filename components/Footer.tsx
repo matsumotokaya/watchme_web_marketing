@@ -19,7 +19,7 @@ export default function Footer() {
             </div>
             <p>いつもの会話から、こころの変化が見える。</p>
             <div className="footer-download">
-              <AppDownload tone="dark" qr={false} />
+              <AppDownload qr={false} />
             </div>
           </div>
           <div className="footer-links">
