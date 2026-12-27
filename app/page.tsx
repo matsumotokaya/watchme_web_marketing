@@ -1,9 +1,6 @@
-'use client';
-
 import Image from 'next/image';
 import Link from 'next/link';
-import AppDownload from '../components/AppDownload';
-import { useState } from 'react';
+import AppDownload, { AppStoreBadge } from '../components/AppDownload';
 import './lp.css';
 
 const SCENES = [
@@ -70,46 +67,6 @@ const BASELINE_POINTS: [number, number][] = [
 const WAVE = [40, 70, 110, 60, 150, 220, 130, 90, 180, 260, 320, 240, 160, 100, 200, 280, 340, 260, 180, 120, 220, 300, 200, 140, 90, 170, 240, 150, 100, 60, 120, 80, 50, 30];
 
 export default function Home() {
-  const [isModalOpen, setIsModalOpen] = useState(false);
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    gender: '',
-    age: '',
-    comment: '',
-    website: ''
-  });
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [submitError, setSubmitError] = useState('');
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setIsSubmitting(true);
-    setSubmitError('');
-    try {
-      const response = await fetch('/api/early-access', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(formData),
-      });
-      if (!response.ok) throw new Error(`status ${response.status}`);
-      alert('お申し込みありがとうございます。公開の準備ができしだい、メールでご連絡します。');
-      setIsModalOpen(false);
-      setFormData({ name: '', email: '', gender: '', age: '', comment: '', website: '' });
-    } catch {
-      setSubmitError('送信できませんでした。時間をおいてもう一度お試しいただくか、support@hey-watch.me までメールでご連絡ください。');
-    } finally {
-      setIsSubmitting(false);
-    }
-  };
-
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value
-    });
-  };
-
   return (
     <main>
       <div className="lp">
@@ -122,7 +79,7 @@ export default function Home() {
               <p className="lp-body lp-narrow">
                 録音するだけ。AI が家族の会話を聞き取り、その日の出来事と、続けたときの変化を見えるようにする iPhone アプリです。
               </p>
-              <AppDownload onNotify={() => setIsModalOpen(true)} />
+              <AppDownload />
             </div>
             <div className="lp-hero-art" aria-hidden="true">
               <Image src="/images/lp/hero_family.png" alt="" width={960} height={1200} className="lp-hero-photo" priority />
@@ -481,12 +438,12 @@ export default function Home() {
                 <h2 className="lp-title">サンプルから、<br />見てみませんか</h2>
               </div>
               <div className="lp-rows">
-                <div className="lp-row"><p className="lp-rown">1</p><p className="lp-rowv">iPhone にアプリを入れる（App Store で近日公開）</p></div>
+                <div className="lp-row"><p className="lp-rown">1</p><p className="lp-rowv">App Store から iPhone に WatchMe をダウンロード</p></div>
                 <div className="lp-row"><p className="lp-rown">2</p><p className="lp-rowv">サンプルモードで、架空の記録を見る（登録不要）</p></div>
                 <div className="lp-row"><p className="lp-rown">3</p><p className="lp-rowv">家族にひとこと伝えて、最初の 1 回を録る（無料）</p></div>
               </div>
               <div className="lp-cta">
-                <button className="lp-btn" onClick={() => setIsModalOpen(true)}>公開のお知らせを受け取る</button>
+                <AppStoreBadge />
                 <Link href="/contact/" className="lp-btn-o">お問い合わせ</Link>
               </div>
             </div>
@@ -550,72 +507,6 @@ export default function Home() {
           </div>
         </section>
       </div>
-
-      {/* Early access modal */}
-      {isModalOpen && (
-        <div className="contact-modal-overlay" onClick={() => setIsModalOpen(false)}>
-          <div className="contact-modal-content" onClick={(e) => e.stopPropagation()}>
-            <button
-              className="contact-modal-close"
-              onClick={() => setIsModalOpen(false)}
-              aria-label="閉じる"
-            >
-              ×
-            </button>
-            <h2 className="contact-modal-title">公開のお知らせを受け取る</h2>
-            <form onSubmit={handleSubmit} className="contact-form">
-              <div className="form-group">
-                <label htmlFor="name">お名前 *</label>
-                <input type="text" id="name" name="name" value={formData.name} onChange={handleChange} required className="form-input" />
-              </div>
-
-              <div className="form-group">
-                <label htmlFor="email">メールアドレス *</label>
-                <input type="email" id="email" name="email" value={formData.email} onChange={handleChange} required className="form-input" />
-              </div>
-
-              <div className="form-row">
-                <div className="form-group">
-                  <label htmlFor="gender">性別</label>
-                  <select id="gender" name="gender" value={formData.gender} onChange={handleChange} className="form-input">
-                    <option value="">選択してください</option>
-                    <option value="male">男性</option>
-                    <option value="female">女性</option>
-                    <option value="other">その他</option>
-                  </select>
-                </div>
-
-                <div className="form-group">
-                  <label htmlFor="age">年齢</label>
-                  <input type="number" id="age" name="age" value={formData.age} onChange={handleChange} min="0" max="150" className="form-input" />
-                </div>
-              </div>
-
-              <div className="form-group">
-                <label htmlFor="comment">コメント</label>
-                <textarea id="comment" name="comment" value={formData.comment} onChange={handleChange} rows={5} className="form-input form-textarea"></textarea>
-              </div>
-
-              <div className="form-honeypot" aria-hidden="true">
-                <label htmlFor="website">Website</label>
-                <input type="text" id="website" name="website" value={formData.website} onChange={handleChange} tabIndex={-1} autoComplete="off" />
-              </div>
-
-              <p className="form-note">
-                ご入力いただいた情報は、公開のご案内のためだけに使います。取り扱いは<a href="/privacy/" target="_blank" rel="noopener noreferrer">プライバシーポリシー</a>をご覧ください。
-              </p>
-
-              {submitError && (
-                <p className="form-error" role="alert">{submitError}</p>
-              )}
-
-              <button type="submit" className="btn-submit" disabled={isSubmitting}>
-                {isSubmitting ? '送信中…' : '送信'}
-              </button>
-            </form>
-          </div>
-        </div>
-      )}
     </main>
   );
 }
