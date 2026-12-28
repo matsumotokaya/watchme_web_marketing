@@ -91,20 +91,21 @@ export default function Home() {
         <section className="lp-section lp-tint" id="use-cases">
           <div className="lp-container">
             <div className="lp-head">
-              <p className="lp-eyebrow">3つの活用例</p>
-              <h2 className="lp-title">家での会話を、誰と振り返る？</h2>
+              <p className="lp-eyebrow">WatchMeのユースケース</p>
+              <h2 className="lp-title">会話を記録して、何に気づいた？</h2>
               <p className="lp-body">{copy.intro}</p>
             </div>
-            <div className="lp-grid3">
+            <div className="lp-grid2">
               {copy.cases.map(c => (
                 <Link key={c.id} href={`/use-cases/#${c.id}`} className="lp-card">
-                  <p className="lp-eyebrow">{c.label}</p>
-                  <h3 className="lp-h3">{c.title.replace('、', '、\n')}</h3>
-                  <p className="lp-body">{c.source} →</p>
+                  <Image src={`/images/stories/${c.id}.svg`} alt="" width={84} height={84} />
+                  <p className="lp-body">{c.speaker}　／　フィクション</p>
+                  <h3 className="lp-h3">{c.title}</h3>
+                  <p className="lp-bodyb">インタビューを読む →</p>
                 </Link>
               ))}
             </div>
-            <Link className="lp-bodyb" href="/use-cases/">3つの活用例を読む →</Link>
+            <Link className="lp-bodyb" href="/use-cases/">2つのユースケースを読む →</Link>
           </div>
         </section>
 

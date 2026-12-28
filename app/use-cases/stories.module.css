@@ -25,3 +25,14 @@
 }
 .page h2 { word-break:auto-phrase; }
 .page article h2 { white-space:pre-line; font-size:clamp(21px,3vw,32px); }
+.page article {grid-template-columns: 41% 1fr;gap:5%}
+.profile img {margin-bottom:20px}
+.page article h2 {font-size:clamp(21px,2.65vw,31px); letter-spacing:-.045em}
+.page h3,.next {color:#006948;font-size:18px;font-weight:700;line-height:1.5;margin-bottom:10px}
+.page h3:not(:first-child),.next {margin-top:28px}
+.next {display:inline-block;text-decoration:underline;text-underline-offset:6px}
+.page article:last-of-type figure {background:#fff1dc}
+.page article:last-of-type figure p:nth-of-type(even) {background:#903c27}
+@media(min-width:961px){.profile{position:sticky;top:110px;align-self:start}}
+@media(max-width:960px){.page article{grid-template-columns:1fr;gap:24px}}
+@media(max-width:370px){.page article h2{font-size:19px}.page figure p{padding:8px 10px;font-size:15px}}

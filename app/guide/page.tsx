@@ -20,7 +20,7 @@ export default function GuidePage() {
         </p>
 
         <p className="policy-intro">
-          <Link className="underline" href="/use-cases/">診察・学校への相談・夫婦の会話での3つの活用例を見る →</Link>
+          <Link className="underline" href="/use-cases/">父と娘、夫婦のユースケースを読む（フィクション） →</Link>
         </p>
 
         <div className="policy-section">
