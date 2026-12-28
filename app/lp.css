@@ -203,3 +203,13 @@
 
 .lp-plans-one { grid-template-columns: 1fr 1.6fr; }
 @media (max-width: 960px) { .lp-plans-one { grid-template-columns: 1fr; } }
+
+.lp-grid3 { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,275px),1fr)); gap:20px; }
+.lp-grid3 a.lp-card { background:white; display:flex; flex-direction:column; gap:14px; }
+.lp-grid3 a.lp-card:hover, .lp-grid3 a.lp-card:focus-visible { outline:2px solid var(--lp-deep); }
+.lp-grid3 a.lp-card .lp-body { font-size:14px; margin-top:auto; }
+#use-cases a { color:var(--lp-deep); text-decoration:none; }
+#use-cases a.lp-card { color:var(--lp-ink); }
+#use-cases .lp-h3 { word-break:auto-phrase; text-wrap:balance; }
+#use-cases .lp-bodyb:hover { text-decoration:underline; }
+#use-cases .lp-h3 { white-space:pre-line; font-size:clamp(18px,2.05vw,23px); letter-spacing:0; }

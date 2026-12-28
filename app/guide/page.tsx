@@ -1,3 +1,5 @@
+import Link from 'next/link';
+
 export const metadata = {
   title: '使い方 - WatchMe',
   description: 'WatchMe の使い方。録音のしかた、結果の見かた、使える時間、データの扱い。',
@@ -15,6 +17,10 @@ export default function GuidePage() {
 
         <p className="policy-intro">
           WatchMe は、夕食や宿題の時間など、家庭のふだんの会話を iPhone で録音して、その時間に何があったかをふり返るためのアプリです。このページでは、はじめての録音から結果の見かたまでをご案内します。
+        </p>
+
+        <p className="policy-intro">
+          <Link className="underline" href="/use-cases/">診察・学校への相談・夫婦の会話での3つの活用例を見る →</Link>
         </p>
 
         <div className="policy-section">
