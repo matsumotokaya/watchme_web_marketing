@@ -78,7 +78,7 @@ export default function Home() {
               <p className="lp-eyebrow">コミュニケーションを可視化</p>
               <h1 className="lp-display"><span>いつもの会話を、</span><span>ひと目で振り返る。</span></h1>
               <p className="lp-body lp-narrow">
-                どんなひと言で笑った？　どこから話がすれ違った？　WatchMe は、録音した会話から AI が言葉や笑い声を拾い、やりとりの流れを絵文字と文章で振り返れる iPhone アプリです。
+                AI が発話内容と、声の高さや抑揚などの韻律情報を分析。言葉の奥にある意図や感情を読み解く手がかりを示します。
               </p>
               <AppDownload />
             </div>
