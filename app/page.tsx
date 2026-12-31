@@ -75,10 +75,10 @@ export default function Home() {
         <section className="lp-hero">
           <div className="lp-hero-inner">
             <div className="lp-hero-copy">
-              <p className="lp-eyebrow">保護者のみなさまへ</p>
-              <h1 className="lp-display"><span>いつもの会話から、</span><span>こころの変化が</span><span>見える。</span></h1>
+              <p className="lp-eyebrow">コミュニケーションを可視化</p>
+              <h1 className="lp-display"><span>いつもの会話を、</span><span>ひと目で振り返る。</span></h1>
               <p className="lp-body lp-narrow">
-                録音するだけ。AI が家族の会話を聞き取り、その日の出来事と、続けたときの変化を見えるようにする iPhone アプリです。
+                どんなひと言で笑った？　どこから話がすれ違った？　WatchMe は、録音した会話から AI が言葉や笑い声を拾い、やりとりの流れを絵文字と文章で振り返れる iPhone アプリです。
               </p>
               <AppDownload />
             </div>

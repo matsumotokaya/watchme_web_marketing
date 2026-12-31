@@ -17,7 +17,7 @@ export default function Footer() {
                 height={50}
               />
             </div>
-            <p>いつもの会話から、こころの変化が見える。</p>
+            <p>いつもの会話を、ひと目で振り返る。</p>
             <div className="footer-download">
               <AppDownload qr={false} />
             </div>

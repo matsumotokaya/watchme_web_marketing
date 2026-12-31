@@ -183,7 +183,7 @@
 .lp-hero { background: #FFFFFF; padding: 120px 0 0; overflow: hidden; }
 .lp-hero-inner { max-width: 1200px; margin: 0 auto; padding: 0 32px; display: flex; align-items: flex-end; gap: 56px; }
 .lp-hero-copy { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 28px; padding: 40px 0 96px; }
-.lp-hero-copy .lp-display { font-size: 58px; }
+.lp-hero-copy .lp-display { font-size: min(58px, 4.9vw); }
 .lp-hero-copy .lp-display span { display: block; white-space: nowrap; }
 /* The family stands in a green arch (the same arch as behind the phone further down); the arch
    cuts the photo's cut-out edges, which must never show. */
@@ -194,11 +194,12 @@
     .lp-hero { padding-top: 96px; }
     .lp-hero-inner { flex-direction: column; align-items: stretch; gap: 0; }
     .lp-hero-copy { padding: 24px 0 40px; }
+    .lp-hero-copy .lp-display { font-size: 58px; }
     .lp-hero-art { width: 100%; max-width: 480px; align-self: center; }
 }
 @media (max-width: 768px) {
     .lp-hero-inner { padding-inline: 20px; }
-    .lp-hero-copy .lp-display { font-size: min(36px, 9.5vw); }
+    .lp-hero-copy .lp-display { font-size: min(36px, 8.75vw); }
 }
 
 .lp-plans-one { grid-template-columns: 1fr 1.6fr; }

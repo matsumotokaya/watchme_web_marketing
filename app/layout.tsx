@@ -13,8 +13,8 @@ const notoSansJp = Noto_Sans_JP({
 });
 
 export const metadata: Metadata = {
-  title: "WatchMe - いつもの会話から、こころの変化が見える",
-  description: "録音するだけ。AI が家族の会話を聞き取り、その日の出来事と、続けたときの変化を見えるようにするアプリです。診断ではなく、その子自身の「いつも」と比べます。",
+  title: "WatchMe - いつもの会話を、ひと目で振り返る",
+  description: "WatchMe は、日々のコミュニケーションを可視化する iPhone アプリです。録音した会話から AI が言葉や笑い声を拾い、やりとりの流れや日々の変化を振り返れます。",
   icons: {
     icon: [
       { url: '/images/favicon-16x16.png', sizes: '16x16', type: 'image/png' },
