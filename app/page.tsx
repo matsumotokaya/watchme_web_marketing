@@ -96,7 +96,7 @@ export default function Home() {
               <p className="lp-body">
                 相手に言われたことは、よく覚えているものです。<br />
                 でも、自分が言ったことは、意外と覚えていないものです。<br />
-                記憶に残った会話と、WatchMe に残った会話。その違いを見てみませんか。
+                記憶に残った会話と、WatchMe に残った会話。その違いを見ていきましょう。
               </p>
             </div>
             <div className="lp-grid2">
