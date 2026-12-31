@@ -92,20 +92,20 @@ export default function Home() {
           <div className="lp-container">
             <div className="lp-head">
               <p className="lp-eyebrow">WatchMeの活用事例</p>
-              <h2 className="lp-title"><span>「えっ、私、</span><span>こんな言い方してた？」</span></h2>
+              <h2 className="lp-title"><span>「思ってたのと違う・・・」</span><span>「言い方厳しすぎ😂」</span></h2>
               <p className="lp-body">
-                相手のきついひと言は覚えていても、その直前に自分が何を言ったかは、案外思い出せないもの。<br />
-                「普通に聞いただけ」のつもりが、録音を振り返ると、返事を待たずに三度も聞いていた。<br />
-                記憶に残った会話と、WatchMe に残った会話。その違いを、架空の事例で見てみませんか。
+                相手に言われたことは、よく覚えているものです。<br />
+                でも、自分が言ったことは、意外と覚えていないものです。<br />
+                記憶に残った会話と、WatchMe に残った会話。その違いを見てみませんか。
               </p>
             </div>
             <div className="lp-grid2">
               {copy.cases.map(c => (
                 <Link key={c.id} href={`/use-cases/#${c.id}`} className="lp-card">
                   <Image src={`/images/stories/${c.id}.svg`} alt="" width={84} height={84} />
-                  <p className="lp-body">{c.speaker}　／　フィクション</p>
+                  <p className="lp-body">{c.speaker}</p>
                   <h3 className="lp-h3">{c.title}</h3>
-                  <p className="lp-bodyb">インタビューを読む →</p>
+                  <p className="lp-bodyb">事例を読む →</p>
                 </Link>
               ))}
             </div>
