@@ -205,6 +205,9 @@
 .lp-plans-one { grid-template-columns: 1fr 1.6fr; }
 @media (max-width: 960px) { .lp-plans-one { grid-template-columns: 1fr; } }
 
+#use-cases .lp-head .lp-body { text-wrap: balance; }
+#use-cases .lp-title span { display: inline-block; }
+@media (max-width: 390px) { #use-cases .lp-title { font-size: min(28px, 7.3vw); } }
 #use-cases a { color:var(--lp-deep); text-decoration:none; }
 #use-cases .lp-card { background:white; gap:16px; }
 #use-cases .lp-card:last-child { background:#fff6e9; }

@@ -91,9 +91,13 @@ export default function Home() {
         <section className="lp-section lp-tint" id="use-cases">
           <div className="lp-container">
             <div className="lp-head">
-              <p className="lp-eyebrow">WatchMeのユースケース</p>
-              <h2 className="lp-title">会話を記録して、何に気づいた？</h2>
-              <p className="lp-body">{copy.intro}</p>
+              <p className="lp-eyebrow">WatchMeの活用事例</p>
+              <h2 className="lp-title"><span>「えっ、私、</span><span>こんな言い方してた？」</span></h2>
+              <p className="lp-body">
+                相手のきついひと言は覚えていても、その直前に自分が何を言ったかは、案外思い出せないもの。<br />
+                「普通に聞いただけ」のつもりが、録音を振り返ると、返事を待たずに三度も聞いていた。<br />
+                記憶に残った会話と、WatchMe に残った会話。その違いを、架空の事例で見てみませんか。
+              </p>
             </div>
             <div className="lp-grid2">
               {copy.cases.map(c => (
@@ -105,7 +109,7 @@ export default function Home() {
                 </Link>
               ))}
             </div>
-            <Link className="lp-bodyb" href="/use-cases/">2つのユースケースを読む →</Link>
+            <Link className="lp-bodyb" href="/use-cases/">2つの活用事例を読む →</Link>
           </div>
         </section>
 
