@@ -1,6 +1,7 @@
 import { Locale } from './site';
 
 export const ui = {
+  dashboard: {ja:'ダッシュボード', en:'Dashboard', 'zh-Hans':'仪表盘', 'zh-Hant':'儀表板', ko:'대시보드'},
   overview: {ja:'製品概要', en:'Product overview', 'zh-Hans':'产品概览', 'zh-Hant':'產品概覽', ko:'제품 소개'},
   cases: {ja:'事例', en:'Use cases', 'zh-Hans':'使用案例', 'zh-Hant':'使用案例', ko:'활용 사례'},
   resources: {ja:'お役立ち情報', en:'Resources', 'zh-Hans':'实用资讯', 'zh-Hant':'實用資訊', ko:'유용한 정보'},

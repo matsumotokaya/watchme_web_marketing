@@ -83,3 +83,32 @@ html:is(:lang(ko),:lang(zh)) .footer-links { grid-template-columns:repeat(2,minm
   .nav-link { white-space: nowrap; font-size: 14px; }
   .languages { margin-left: 18px; }
 }
+
+.dashboard-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 19px;
+  min-height: 44px;
+  border: 1px solid #000;
+  border-radius: 999px;
+  background: #000;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 700;
+  white-space: nowrap;
+  text-decoration: none;
+}
+.dashboard-link:hover { background: #252525; }
+.dashboard-link:focus-visible { outline: 3px solid #00aa64; outline-offset: 3px; }
+.mobile-menu-content .dashboard-link {
+  border-color: #fff;
+  margin-top: 18px;
+  min-height: 52px;
+  font-size: 17px;
+}
+@media (min-width: 1001px) and (max-width: 1100px) {
+  .nav-menu { gap: 14px; }
+  .nav-menu .dashboard-link { padding-inline: 13px; font-size: 14px; }
+}

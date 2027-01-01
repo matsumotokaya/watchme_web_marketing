@@ -17,6 +17,18 @@ const menu = [
   { path: 'business', label: ui.business },
 ];
 
+function DashboardLink({ lang, onClick }: { lang: Locale; onClick?: () => void }) {
+  return (
+    <a className="dashboard-link" href="https://app.hey-watch.me/" onClick={onClick}>
+      <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round">
+        <circle cx="12" cy="7" r="4" />
+        <path d="M4 21v-1a7 6 0 0 1 7-6h2a7 6 0 0 1 7 6v1" />
+      </svg>
+      {ui.dashboard[lang]}
+    </a>
+  );
+}
+
 export default function Header({ lang }: { lang: Locale }) {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -95,6 +107,7 @@ export default function Header({ lang }: { lang: Locale }) {
           {menu.map(({ path, label }) => (
             <Link key={path} href={pathFor(lang, path)} className="nav-link">{label[lang]}</Link>
           ))}
+          <DashboardLink lang={lang} />
         </div>
 
         <Languages lang={lang} />
@@ -158,6 +171,7 @@ export default function Header({ lang }: { lang: Locale }) {
                 {label[lang]}
               </Link>
             ))}
+            <DashboardLink lang={lang} onClick={closeMobileMenu} />
             <div className="mobile-menu-download" onClick={closeMobileMenu}>
               <AppDownload lang={lang} qr={false} />
             </div>
