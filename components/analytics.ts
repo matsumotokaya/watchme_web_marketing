@@ -36,10 +36,13 @@ export async function measure(path: string, signal: AbortSignal) {
     loaded = true;
     tag('consent', 'default', { analytics_storage: 'granted', ad_storage: 'denied',
       ad_user_data: 'denied', ad_personalization: 'denied' });
-    tag('js', new Date());
-    tag('config', id, { send_page_view: false, allow_google_signals: false,
+    // Google tag containers may auto-configure during 'js', before 'config'.
+    const config = { send_page_view: false, allow_google_signals: false,
       allow_ad_personalization_signals: false, cookie_domain: 'none',
-      cookie_expires: 15552000, cookie_update: false, page_location, page_referrer });
+      cookie_expires: 15552000, cookie_update: false, page_location, page_referrer };
+    tag('set', config);
+    tag('js', new Date());
+    tag('config', id, config);
     const script = document.createElement('script');
     script.async = true;
     script.src = 'https://www.googletagmanager.com/gtag/js?id=' + id;
