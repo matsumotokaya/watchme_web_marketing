@@ -70,11 +70,25 @@ export function CookieNotice({ lang }: { lang: Locale }) {
   useEffect(() => {
     setOpen(!document.cookie.split('; ').includes(notice + '=1'));
   }, []);
+  const banner = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const element = banner.current;
+    if (!open || !element || !window.ResizeObserver) return;
+    const footer = element.closest('footer');
+    const observer = new ResizeObserver(() => {
+      footer?.style.setProperty('--notice-height', element.offsetHeight + 'px');
+    });
+    observer.observe(element);
+    return () => {
+      observer.disconnect();
+      footer?.style.removeProperty('--notice-height');
+    };
+  }, [open]);
   const title = ui.cookies[lang];
   return (
     <>
       <button className="settings" onClick={() => { setReset(false); setOpen(true); }}>{title}</button>
-      {open && <aside className="cookie-notice" aria-label={title}>
+      {open && <aside ref={banner} className="cookie-notice" aria-label={title}>
         <p>{ui.notice[lang]}{' '}
           <a href={pathFor(lang, 'privacy') + '#cookies'}>{ui.privacy[lang]}</a>
         </p>

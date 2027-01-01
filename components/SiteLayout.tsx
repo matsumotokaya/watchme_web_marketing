@@ -27,7 +27,7 @@ export const icons: Metadata["icons"] = {
 export default function SiteLayout({ lang, children }: { lang: Locale; children: React.ReactNode }) {
   return (
     <html lang={lang}>
-      <body className={`${inter.className} ${notoSansJp.variable}`}>
+      <body id="page-top" className={`${inter.className} ${notoSansJp.variable}`}>
         <Header lang={lang} />
         {children}
         <Footer lang={lang} />

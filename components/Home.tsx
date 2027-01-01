@@ -1,3 +1,5 @@
+import HomeMotion from './HomeMotion';
+import { ui } from '@/lib/ui';
 import { Locale, pathFor } from '@/lib/site';
 import { home as ja } from '@/lib/home-ja';
 import { home as en } from '@/lib/home-en';
@@ -27,6 +29,7 @@ export default function Home({ lang }: { lang: Locale }) {
   return (
     <main>
       <div className="lp">
+        <HomeMotion />
         {/* Hero: the look of the onboarding (white paper, heavy type, the family on the green hill) */}
         <section className="lp-hero">
           <div className="lp-hero-inner">
@@ -39,9 +42,15 @@ export default function Home({ lang }: { lang: Locale }) {
               <AppDownload lang={lang} />
             </div>
             <div className="lp-hero-art" aria-hidden="true">
-              <Image src="/images/lp/hero_family.png" alt="" width={960} height={1200} className="lp-hero-photo" priority />
+              <Image src="/images/lp/hero_family.webp" alt="" width={960} height={1200} className="lp-hero-photo" priority />
             </div>
           </div>
+          <a className="lp-scroll" href="#use-cases" aria-label={ui.cases[lang]}>
+            <span aria-hidden="true">Scroll</span>
+            <svg width="20" height="46" viewBox="0 0 20 46" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
+              <path d="M10 1v42l-7-8" />
+            </svg>
+          </a>
         </section>
 
         <section className="lp-section lp-tint" id="use-cases">
@@ -350,7 +359,7 @@ export default function Home({ lang }: { lang: Locale }) {
               </div>
               <div className="lp-device">
                 <div className="lp-device-visual">
-                  <Image src="/images/lp/observer.png" alt={t.observerAlt} width={1026} height={405} className="lp-device-photo" />
+                  <Image src="/images/lp/observer.webp" alt={t.observerAlt} width={1026} height={405} className="lp-device-photo" />
                   <span className="lp-pill lp-coming">Coming Soon</span>
                 </div>
                 <h3 className="lp-h3">{t.observer}</h3>
@@ -411,7 +420,7 @@ export default function Home({ lang }: { lang: Locale }) {
               </div>
             </div>
             <div className="lp-start-photo">
-              <Image src="/images/lp/photo_laugh.png" alt={t.familyAlt} width={1536} height={1024} />
+              <Image src="/images/lp/photo_laugh.webp" alt={t.familyAlt} width={1536} height={1024} />
             </div>
           </div>
         </section>

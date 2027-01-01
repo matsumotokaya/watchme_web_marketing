@@ -1,6 +1,8 @@
 import { Locale } from './site';
 
 export const ui = {
+  supportLinks: {ja:'サポート', en:'Support', 'zh-Hans':'支持', 'zh-Hant':'支援', ko:'고객 지원'},
+  backTop: {ja:'ページの先頭へ戻る', en:'Back to top', 'zh-Hans':'返回顶部', 'zh-Hant':'回到頂端', ko:'맨 위로 이동'},
   dashboard: {ja:'ダッシュボード', en:'Dashboard', 'zh-Hans':'仪表盘', 'zh-Hant':'儀表板', ko:'대시보드'},
   overview: {ja:'製品概要', en:'Product overview', 'zh-Hans':'产品概览', 'zh-Hant':'產品概覽', ko:'제품 소개'},
   cases: {ja:'事例', en:'Use cases', 'zh-Hans':'使用案例', 'zh-Hant':'使用案例', ko:'활용 사례'},
