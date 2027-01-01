@@ -1,13 +1,20 @@
+'use client';
+
+import { trackStoreClick } from './analytics';
 import { ui } from '@/lib/ui';
 import { Locale } from '@/lib/site';
 import Image from 'next/image';
 import { APP_STORE_URL } from '../lib/app';
 
-export default function AppDownload({ lang, qr = true }: { lang: Locale; qr?: boolean }) {
+export default function AppDownload({ lang, placement, qr = true }: {
+  lang: Locale;
+  placement: Parameters<typeof trackStoreClick>[0];
+  qr?: boolean;
+}) {
   return (
     <div className="app-dl">
       <div className="app-dl-buttons">
-        <a href={APP_STORE_URL} target="_blank" rel="noopener noreferrer" className="app-dl-badge">
+        <a href={APP_STORE_URL} onClick={() => trackStoreClick(placement)} target="_blank" rel="noopener noreferrer" className="app-dl-badge">
           <Image src={lang !== 'ja' ? '/images/app-store-badge-en.svg' : '/images/app-store-badge.svg'} alt={ui.badge[lang]} width={147} height={lang !== 'ja' ? 49 : 54} />
         </a>
         <button type="button" className="app-dl-android" disabled>

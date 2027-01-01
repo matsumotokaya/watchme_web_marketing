@@ -173,7 +173,7 @@ export default function Header({ lang }: { lang: Locale }) {
             ))}
             <DashboardLink lang={lang} onClick={closeMobileMenu} />
             <div className="mobile-menu-download" onClick={closeMobileMenu}>
-              <AppDownload lang={lang} qr={false} />
+              <AppDownload placement="menu" lang={lang} qr={false} />
             </div>
           </div>
         </div>,

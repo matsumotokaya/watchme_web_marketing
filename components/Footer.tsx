@@ -16,7 +16,7 @@ export default function Footer({ lang }: { lang: Locale }) {
               <Image src="/images/logo_watchme_001.svg" alt="WatchMe" className="footer-logo-image" width={150} height={50} />
             </Link>
             <p>{ui.slogan[lang]}</p>
-            <AppDownload lang={lang} qr={false} />
+            <AppDownload placement="footer" lang={lang} qr={false} />
           </div>
           <div className="footer-links">
             <div>

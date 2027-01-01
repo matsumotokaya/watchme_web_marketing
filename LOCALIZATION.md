@@ -9,6 +9,9 @@
 - QA や社内エージェントは最初に /?wm_internal=1 にアクセスして同じブラウザプロファイルを使う。180日間除外。解除は /?wm_internal=0 。新しいプロファイルでは毎回指定する。WebDriver と識別可能なエージェント UA も除外。
 - 回線変更時は hey-watch.me/cdn-cgi/trace の ip 値を改行なしで SHA-256 にかけ、app/api/analytics/route.ts の照合値を更新する。IP 平文やトレース結果は保存しない。再公開後に対象回線から wm-analytics=yes を付けて API が enabled:false になることを確認。
 
+- GA4 キーイベント app_store_click は App Store バッジのクリック単位。link_id は app_store_ に hero / start / menu / footer を付ける。site_language はページ言語。QR 読み取りやインストール完了は含まない。
+- Search Console の URL プレフィックスは https://hey-watch.me/ 。所有権維持のため日本語レイアウトの verification.google を残す。サイトマップは /sitemap.xml 。
+
 ## 翻訳を追加するとき
 
 1. lib/site.ts の locales、OG ロケール、middleware.ts の判定と matcher に追加。繁体字・簡体字は zh-Hant と zh-Hans を分け、文字体系や地域を判定する前に zh に短縮しない。韓国語は ko。

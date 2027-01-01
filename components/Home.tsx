@@ -50,7 +50,7 @@ export default function Home({ lang }: { lang: Locale }) {
               <p className="lp-body lp-narrow">
                 {t.lead}
               </p>
-              <AppDownload lang={lang} />
+              <AppDownload placement="hero" lang={lang} />
             </div>
             <div className="lp-hero-art" aria-hidden="true">
               <Image src="/images/lp/hero_family.webp" alt="" width={960} height={1200} className="lp-hero-photo" priority />
@@ -426,7 +426,7 @@ export default function Home({ lang }: { lang: Locale }) {
                 <div className="lp-row"><p className="lp-rown">3</p><p className="lp-rowv">{t.firstRecording}</p></div>
               </div>
               <div className="lp-cta">
-                <AppDownload lang={lang} qr={false} />
+                <AppDownload placement="start" lang={lang} qr={false} />
                 <Link href={pathFor(lang, 'contact')} className="lp-btn-o">{t.contact}</Link>
               </div>
             </div>
