@@ -9,6 +9,14 @@ import Image from 'next/image';
 import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 
+const menu = [
+  { path: '#features', label: ui.overview },
+  { path: 'use-cases', label: ui.cases },
+  { path: '#pricing', label: ui.pricing },
+  { path: 'resources', label: ui.resources },
+  { path: 'business', label: ui.business },
+];
+
 export default function Header({ lang }: { lang: Locale }) {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -84,12 +92,9 @@ export default function Header({ lang }: { lang: Locale }) {
 
         {/* Desktop Menu */}
         <div className="nav-menu">
-          <Link href={pathFor(lang, '#features')} className="nav-link">{ui.works[lang]}</Link>
-          <Link href={pathFor(lang, 'resources')} className="nav-link">{ui.resources[lang]}</Link>
-          <Link href={pathFor(lang, 'faq')} className="nav-link">{ui.faq[lang]}</Link>
-          <Link href={pathFor(lang, '#pricing')} className="nav-link">{ui.pricing[lang]}</Link>
-          <Link href={pathFor(lang, 'business')} className="nav-link">{ui.business[lang]}</Link>
-          <Link href={pathFor(lang, 'company')} className="nav-link">{ui.approach[lang]}</Link>
+          {menu.map(({ path, label }) => (
+            <Link key={path} href={pathFor(lang, path)} className="nav-link">{label[lang]}</Link>
+          ))}
         </div>
 
         <Languages lang={lang} />
@@ -148,27 +153,11 @@ export default function Header({ lang }: { lang: Locale }) {
             </svg>
           </button>
           <div className="mobile-menu-content">
-            <Link href={pathFor(lang, '')} className="mobile-nav-link" onClick={closeMobileMenu}>
-              {ui.top[lang]}
-            </Link>
-            <Link href={pathFor(lang, '#features')} className="mobile-nav-link" onClick={closeMobileMenu}>
-              {ui.works[lang]}
-            </Link>
-            <Link href={pathFor(lang, 'resources')} className="mobile-nav-link" onClick={closeMobileMenu}>
-              {ui.resources[lang]}
-            </Link>
-            <Link href={pathFor(lang, 'faq')} className="mobile-nav-link" onClick={closeMobileMenu}>
-              {ui.faq[lang]}
-            </Link>
-            <Link href={pathFor(lang, '#pricing')} className="mobile-nav-link" onClick={closeMobileMenu}>
-              {ui.pricing[lang]}
-            </Link>
-            <Link href={pathFor(lang, 'business')} className="mobile-nav-link" onClick={closeMobileMenu}>
-              {ui.business[lang]}
-            </Link>
-            <Link href={pathFor(lang, 'company')} className="mobile-nav-link" onClick={closeMobileMenu}>
-              {ui.approach[lang]}
-            </Link>
+            {menu.map(({ path, label }) => (
+              <Link key={path} href={pathFor(lang, path)} className="mobile-nav-link" onClick={closeMobileMenu}>
+                {label[lang]}
+              </Link>
+            ))}
             <div className="mobile-menu-download" onClick={closeMobileMenu}>
               <AppDownload lang={lang} qr={false} />
             </div>
