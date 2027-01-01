@@ -11,19 +11,23 @@ export const origin = 'https://hey-watch.me';
 export const preference = 'wm-language';
 export const pathFor = (lang: Locale, page: string) => (lang === 'ja' ? '/' : '/' + lang + '/') + page;
 export const alternatives = (page: Page) => Object.fromEntries(
-  locales.map(lang => [lang, origin + pathFor(lang, page)])
+  [...locales.map(lang => [lang, origin + pathFor(lang, page)]), ['x-default', origin + pathFor('ja', page)]]
 );
 
 export function meta(lang: Locale, page: Page, title: string, description: string): Metadata {
   const languages = alternatives(page);
   const url = languages[lang];
+  const images = [{ url: origin + '/images/og/' + lang + '.jpg', width: 1200, height: 630, alt: 'WatchMe' }];
   return {
     title, description,
     alternates: { canonical: url, languages },
+    twitter: { card: 'summary_large_image', title, description, images },
+    robots: { index: true, follow: true, 'max-image-preview': 'large' },
     openGraph: {
       title, description, url, siteName: 'WatchMe', type: 'website',
       locale: ogLocales[lang],
-      images: [{ url: origin + '/images/lp/hero_family.png', width: 960, height: 1200, alt: 'WatchMe' }],
+      alternateLocale: locales.filter(l => l !== lang).map(l => ogLocales[l]),
+      images,
     },
   };
 }

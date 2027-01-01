@@ -1,5 +1,6 @@
+import JsonLd from './JsonLd';
 import Link from 'next/link';
-import { meta, pathFor, type Locale } from '@/lib/site';
+import { meta, origin, pathFor, type Locale } from '@/lib/site';
 import { ui } from '@/lib/ui';
 import * as ja from '@/lib/faq-ja';
 import * as en from '@/lib/faq-en';
@@ -18,6 +19,10 @@ export default function Faq({ lang }: { lang: Locale }) {
   const { FAQ, title } = copy[lang];
   return (
     <main className={styles.page}>
+      <JsonLd data={{ '@type': 'FAQPage', url: origin + pathFor(lang, 'faq'), inLanguage: lang,
+        mainEntity: FAQ.map(({ q, a }) => ({ '@type': 'Question', name: q,
+          acceptedAnswer: { '@type': 'Answer', text: a } })),
+      }} />
       <h1>{ui.faq[lang]}</h1>
       <p>{title}</p>
       {FAQ.map(({ q, a }, index) => (

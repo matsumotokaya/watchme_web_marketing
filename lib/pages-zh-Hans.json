@@ -317,10 +317,10 @@
         "heading": "6. Cookie 和类似技术",
         "paragraphs": [
           {
-            "text": "本网站通过 Cookie 保存用户选择的语言和关闭提示的记录，为期180天。可通过页脚的 Cookie 设置清除两项记录。Cloudflare 在公开网站上统计访问量和页面性能，不使用 Cookie。"
+            "text": "语言和设置保存180天。仅在您同意后使用 Google Analytics Cookie 分析访问情况。 浏览页面、来源和设备信息会发送给 Google，不用于广告。可随时在页脚的 Cookie 设置中拒绝或清除。Cloudflare 不使用 Cookie 即可统计访问和性能。"
           },
           {
-            "text": "iPhone 应用不使用 Cookie。报告网站 https://app.hey-watch.me 使用类似 Cookie 的浏览器存储技术维持登录状态。本应用和本网站均不使用广告或分析 Cookie。"
+            "text": "iPhone 应用不使用 Cookie。报告网站 https://app.hey-watch.me 使用类似 Cookie 的浏览器存储技术维持登录状态。"
           }
         ]
       },

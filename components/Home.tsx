@@ -1,6 +1,7 @@
+import JsonLd from './JsonLd';
 import HomeMotion from './HomeMotion';
 import { ui } from '@/lib/ui';
-import { Locale, pathFor } from '@/lib/site';
+import { Locale, origin, pathFor } from '@/lib/site';
 import { home as ja } from '@/lib/home-ja';
 import { home as en } from '@/lib/home-en';
 import storiesJa from '@/lib/use-cases.json';
@@ -28,6 +29,16 @@ export default function Home({ lang }: { lang: Locale }) {
   const { SCENES, ABOUT, STEPS, BEFORE, VALUES, DATA } = t;
   return (
     <main>
+      <JsonLd data={{ '@graph': [
+        { '@type': 'Organization', '@id': origin + '/#team', name: 'WatchMe', url: origin,
+          logo: origin + '/images/favicon-128x128.png' },
+        { '@type': 'WebSite', '@id': origin + '/#website', url: origin + '/', name: 'WatchMe',
+          publisher: { '@id': origin + '/#team' } },
+        { '@type': 'SoftwareApplication', '@id': origin + '/#app', name: 'WatchMe',
+          url: origin + pathFor(lang, ''), operatingSystem: 'iOS', description: t.lead,
+          downloadUrl: 'https://apps.apple.com/jp/app/id6753218425',
+          publisher: { '@id': origin + '/#team' } },
+      ] }} />
       <div className="lp">
         <HomeMotion />
         {/* Hero: the look of the onboarding (white paper, heavy type, the family on the green hill) */}

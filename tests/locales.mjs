@@ -3,12 +3,12 @@ import assert from 'node:assert/strict';
 
 const base = process.argv[2] || 'http://localhost:3000';
 const site = 'https://hey-watch.me';
-const routes = ['', 'guide', 'contact', 'about', 'company', 'use-cases', 'privacy', 'terms'];
+const routes = ['', 'guide', 'business', 'faq', 'resources', 'contact', 'about', 'company', 'use-cases', 'privacy', 'terms'];
 const prefixes = { ja: '/', en: '/en/', 'zh-Hant': '/zh-Hant/', 'zh-Hans': '/zh-Hans/', ko: '/ko/' };
 const pages = new Map();
 const links = new Set();
 const sitemap = await (await fetch(base + '/sitemap.xml')).text();
-assert.equal(sitemap.match(/<loc>/g)?.length, 40);
+assert.equal(sitemap.match(/<loc>/g)?.length, 55);
 for (const page of routes) {
   for (const lang of Object.keys(prefixes)) {
     const path = prefixes[lang] + page;
@@ -22,6 +22,13 @@ for (const page of routes) {
     assert.ok(sitemap.includes('<loc>' + site + path + '</loc>'), path);
     for (const [code, prefix] of Object.entries(prefixes)) {
       assert.ok(html.includes('hrefLang="' + code + '" href="' + site + prefix + page + '"'), path);
+    }
+    assert.ok(html.includes('hrefLang="x-default" href="' + site + '/' + page + '"'), path);
+    assert.ok(html.includes('property="og:image" content="' + site + '/images/og/' + lang + '.jpg"'), path);
+    assert.ok(html.includes('name="twitter:card" content="summary_large_image"'), path);
+    if (!page || page === 'faq') {
+      const data = JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/)[1]);
+      assert.ok(page ? data.mainEntity.length : data['@graph'].length === 3);
     }
     pages.set(path, html);
     for (const [, href] of html.matchAll(/<a [^>]*href="([^"]+)"/g)) {
@@ -59,4 +66,4 @@ for (const [path, accept, cookie, expected, ua] of [
   assert.equal(res.status, 200);
   assert.equal(new URL(res.url).pathname, expected, path + ' ' + accept);
 }
-console.log('40 pages, metadata, sitemap, slash redirects, ' + links.size + ' internal links and 24 language checks passed');
+console.log('55 pages, metadata, sitemap, slash redirects, ' + links.size + ' internal links and 24 language checks passed');

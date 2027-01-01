@@ -5,7 +5,9 @@ import { useEffect, useRef, useState } from 'react';
 import { ui } from '@/lib/ui';
 import { Locale, languageLabels, languageNames, locales, pathFor, preference } from '@/lib/site';
 
-const notice = 'wm-notice';
+import { measure, stop } from './analytics';
+
+const notice = 'wm-analytics';
 function save(key: string, value: string) {
   document.cookie = `${key}=${value}; Path=/; Max-Age=${value ? 15552000 : 0}; SameSite=Lax${location.protocol === 'https:' ? '; Secure' : ''}`;
 }
@@ -67,9 +69,31 @@ export function Languages({ lang }: { lang: Locale }) {
 export function CookieNotice({ lang }: { lang: Locale }) {
   const [open, setOpen] = useState(false);
   const [reset, setReset] = useState(false);
+  const path = usePathname();
+  const [allowed, setAllowed] = useState(false);
   useEffect(() => {
-    setOpen(!document.cookie.split('; ').includes(notice + '=1'));
-  }, []);
+    const flag = new URLSearchParams(location.search).get('wm_internal');
+    if (flag === '1' || flag === '0') {
+      save('wm-internal', flag === '1' ? '1' : '');
+      if (flag === '1') stop();
+    }
+    const cookies = document.cookie.split('; ');
+    setAllowed(cookies.includes(notice + '=yes'));
+    setOpen(!cookies.some(value => value === notice + '=yes' || value === notice + '=no'));
+  }, [path]);
+  useEffect(() => {
+    if (!allowed) return;
+    const controller = new AbortController();
+    measure(path, controller.signal).catch(() => {}); // Fail closed when blocked or offline.
+    return () => controller.abort();
+  }, [allowed, path]);
+  function choose(value: string) {
+    save(notice, value);
+    save('wm-notice', '');
+    if (value !== 'yes') stop();
+    setAllowed(value === 'yes');
+    setOpen(!value);
+  }
   const banner = useRef<HTMLElement>(null);
   useEffect(() => {
     const element = banner.current;
@@ -94,12 +118,11 @@ export function CookieNotice({ lang }: { lang: Locale }) {
         </p>
         <button className="settings" onClick={() => {
           save(preference, '');
-          save(notice, '');
+          choose('');
           setReset(true);
         }}>{ui.clear[lang]}</button>
-        <button className="dismiss" onClick={() => { if (!reset) save(notice, '1'); setOpen(false); }}>
-          {ui.close[lang]}
-        </button>
+        <button className="dismiss" onClick={() => choose('no')}>{ui.decline[lang]}</button>
+        <button className="dismiss" onClick={() => choose('yes')}>{ui.accept[lang]}</button>
         {reset && <p role="status">{ui.cleared[lang]}</p>}
       </aside>}
     </>

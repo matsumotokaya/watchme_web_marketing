@@ -172,9 +172,8 @@ export default function PrivacyPage() {
 
         <div className="policy-section">
           <h2 id="cookies">6. Cookies and similar technologies</h2>
-          <p>This website uses cookies to remember a language you select and whether you closed the notice for 180 days. Clear both in Cookie settings in the footer. Cloudflare measures visits and page performance without cookies on the public site.</p>
+          <p>We remember your language and choices for 180 days. With your permission we use Google Analytics cookies to understand site visits. Google receives page views, referral and device information. We do not use this for advertising. Decline or clear your choice anytime in Cookie settings in the footer. Cloudflare measures visits and performance without cookies.</p>
           <p>The iPhone app does not use cookies. The report site (https://app.hey-watch.me) uses browser storage similar to cookies to keep you signed in.</p>
-          <p>Neither the App nor this website uses advertising or analytics cookies.</p>
         </div>
 
         <div className="policy-section">

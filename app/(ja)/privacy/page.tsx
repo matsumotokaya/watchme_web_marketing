@@ -170,9 +170,8 @@ export default function PrivacyPage() {
 
         <div className="policy-section">
           <h2 id="cookies">6. Cookie などの使用</h2>
-          <p>本ウェブサイトでは、選択した言語と案内を閉じたことを Cookie に180日間保存します。フッターの「Cookie 設定」から両方を消去できます。公開サイトでは Cloudflare が Cookie を使わずにアクセス状況や表示速度などを計測します。</p>
+          <p>言語と設定を180日間保存します。同意いただいた場合のみ、Google アナリティクスの Cookie で閲覧状況を分析します。 閲覧ページ、参照元や端末情報などが Google に送信されます。広告目的では使用しません。フッターの「Cookie 設定」でいつでも拒否・消去できます。Cloudflare は Cookie を使わずに訪問や表示速度を計測します。</p>
           <p>iPhone のアプリは Cookie を使いません。レポートを表示するサイト（https://app.hey-watch.me）は、ログインの状態を保つために、ブラウザの保存領域（Cookie に類する技術）を使います。</p>
-          <p>本アプリと本ウェブサイトは、広告のため、または利用状況を分析するための Cookie を使っていません。</p>
         </div>
 
         <div className="policy-section">
