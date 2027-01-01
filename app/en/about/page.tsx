@@ -1,3 +1,4 @@
+import Developer from '@/components/Developer';
 import { meta } from '@/lib/site';
 export const metadata = meta('en', 'about', 'Company | WatchMe', 'Meet the WatchMe Team and explore our vision for a world that embraces neurodiversity.');
 
@@ -17,6 +18,7 @@ export default function AboutPage() {
             <p>
               If technology could give us a window into each other’s inner lives, we might see how little separates “us” from “them.” We imagine a world where everyone embraces neurological differences so fully that the label “developmental disability” becomes unnecessary. There has never been just one way to be human.
             </p>
+            <Developer lang="en" />
             <p>
               Run by the WatchMe Team<br />
               Email support@hey-watch.me

@@ -1,3 +1,4 @@
+import Developer from '@/components/Developer';
 import ContactForm from '@/components/ContactForm';
 import Stories from '@/components/Stories';
 import { content, getRoute, providers } from '@/lib/content';
@@ -40,6 +41,7 @@ export default async function LocalizedPage({ params }: Props) {
             <h1 className="vision-title">{t[page].title}</h1>
             <div className="vision-text">
               {t[page].body.map(p => <p key={p}>{p}</p>)}
+              {page === 'about' && <Developer lang={lang} />}
               <p>{t.team} · WatchMe Team<br />{t.email} · {email}</p>
             </div>
           </div>
