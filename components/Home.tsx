@@ -23,7 +23,7 @@ const WAVE = [40, 70, 110, 60, 150, 220, 130, 90, 180, 260, 320, 240, 160, 100, 
 export default function Home({ lang }: { lang: Locale }) {
   const t = { ja, en, 'zh-Hant': hant, 'zh-Hans': hans, ko }[lang];
   const copy = { ja: storiesJa, en: storiesEn, ...stories }[lang];
-  const { SCENES, ABOUT, STEPS, BEFORE, VALUES, DATA, FAQ } = t;
+  const { SCENES, ABOUT, STEPS, BEFORE, VALUES, DATA } = t;
   return (
     <main>
       <div className="lp">
@@ -326,24 +326,6 @@ export default function Home({ lang }: { lang: Locale }) {
               ))}
             </div>
             <p className="lp-note">{t.read}<Link href={pathFor(lang, 'privacy')}>{t.policy}</Link>{t.details}</p>
-          </div>
-        </section>
-
-        {/* FAQ */}
-        <section className="lp-section" id="faq">
-          <div className="lp-container">
-            <div className="lp-head">
-              <p className="lp-eyebrow">{t.faqLabel}</p>
-              <h2 className="lp-title">{t.faqTitle}</h2>
-            </div>
-            <div className="lp-faq">
-              {FAQ.map((f) => (
-                <div className="lp-rowc" key={f.q}>
-                  <p className="lp-bodyb">{f.q}</p>
-                  <p className="lp-body">{f.a}</p>
-                </div>
-              ))}
-            </div>
           </div>
         </section>
 

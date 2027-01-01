@@ -85,9 +85,6 @@
 .lp-chart-s { font-size: 24px; fill: var(--lp-mute); font-family: var(--font-jp), sans-serif; }
 .lp-baseline-text { flex: 1; display: flex; flex-direction: column; gap: 16px; }
 
-/* ---- faq ---- */
-.lp-faq { display: grid; grid-template-columns: repeat(2, 1fr); column-gap: 48px; }
-.lp-faq .lp-rowc:nth-last-child(-n+2) { border-bottom: 2px solid var(--lp-ink); }
 
 /* ---- devices ---- */
 .lp-devices { display: grid; grid-template-columns: repeat(2, 1fr); gap: 48px; }
@@ -160,8 +157,7 @@
     .lp-lead { font-size: 20px; }
     .lp-h3, .lp-rowk { font-size: 19px; }
     .lp-body, .lp-bodyb, .lp-rowv { font-size: 16px; }
-    .lp-grid2, .lp-faq, .lp-devices { grid-template-columns: 1fr; }
-    .lp-faq .lp-rowc:nth-last-child(2) { border-bottom: none; }
+    .lp-grid2, .lp-devices { grid-template-columns: 1fr; }
     .lp-row { flex-direction: column; gap: 4px; }
     .lp-rowk, .lp-rowk-wide, .lp-rowk-xl { width: auto; }
     .lp-num { font-size: 60px; }

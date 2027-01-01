@@ -32,7 +32,7 @@ export default function Footer({ lang }: { lang: Locale }) {
               <Link href={pathFor(lang, 'guide')}>{ui.guide[lang]}</Link>
               <Link href={pathFor(lang, '#privacy')}>{ui.recordings[lang]}</Link>
               <Link href={pathFor(lang, 'resources')}>{ui.resources[lang]}</Link>
-              <Link href={pathFor(lang, '#faq')}>{ui.faq[lang]}</Link>
+              <Link href={pathFor(lang, 'faq')}>{ui.faq[lang]}</Link>
               <Link href={pathFor(lang, '#pricing')}>{ui.pricing[lang]}</Link>
               <Link href={pathFor(lang, 'business')}>{ui.business[lang]}</Link>
             </div>
