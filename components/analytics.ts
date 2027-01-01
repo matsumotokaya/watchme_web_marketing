@@ -1,3 +1,4 @@
+import { APP_STORE_URL } from '@/lib/app';
 import { origin } from '@/lib/site';
 
 const id = 'G-J2HS0KFB0K';
@@ -50,4 +51,16 @@ export async function measure(path: string, signal: AbortSignal) {
   }
   tag('event', 'page_view', { page_location, page_referrer, page_title: document.title });
   previous = path;
+}
+
+export function trackStoreClick(placement: 'menu' | 'hero' | 'start' | 'footer') {
+  // previous is set only after the production, consent and IP checks pass.
+  const cookies = document.cookie.split('; ');
+  if (!previous || previous !== location.pathname || !cookies.includes('wm-analytics=yes')
+    || cookies.includes('wm-internal=1')) return;
+  tag('event', 'app_store_click', {
+    send_to: id, page_location: origin + previous, page_title: document.title,
+    link_url: APP_STORE_URL, link_domain: 'apps.apple.com',
+    link_id: 'app_store_' + placement, site_language: document.documentElement.lang,
+  });
 }
