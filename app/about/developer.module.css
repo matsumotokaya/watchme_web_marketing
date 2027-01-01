@@ -1,0 +1,52 @@
+.profile {
+  border-block: 1px solid #ccc;
+  margin-block: 8px;
+  padding-block: 28px 20px;
+  color: #1a1a1a;
+}
+.profile h2 {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 28px;
+  line-height: 1.3;
+  font-weight: 900;
+}
+.profile h2 span {
+  color: #006b42;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: .08em;
+}
+.profile > p {
+  margin: 12px 0;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.85;
+  word-break: auto-phrase;
+}
+.links, .links a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.links { flex-wrap: wrap; }
+.links a {
+  justify-content: center;
+  background: white;
+  color: inherit;
+  text-decoration: none;
+  border-radius: 24px;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 15px;
+  font-size: 14px;
+  font-weight: 700;
+}
+.links a:first-child { padding: 0; }
+.links svg { width: 18px; height: 18px; fill: currentColor; }
+.links a:last-child svg { width: 22px; height: 22px; }
+.links a:hover, .links a:focus-visible { background: #006b42; color: white; }
+@media (max-width: 370px) {
+  .links a { padding-inline: 10px; gap: 5px; font-size: 13px; }
+}
