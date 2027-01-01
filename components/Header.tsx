@@ -88,7 +88,7 @@ export default function Header({ lang }: { lang: Locale }) {
           <Link href={pathFor(lang, 'resources')} className="nav-link">{ui.resources[lang]}</Link>
           <Link href={pathFor(lang, '#faq')} className="nav-link">{ui.faq[lang]}</Link>
           <Link href={pathFor(lang, '#pricing')} className="nav-link">{ui.pricing[lang]}</Link>
-          <Link href={pathFor(lang, '#business')} className="nav-link">{ui.business[lang]}</Link>
+          <Link href={pathFor(lang, 'business')} className="nav-link">{ui.business[lang]}</Link>
           <Link href={pathFor(lang, 'company')} className="nav-link">{ui.approach[lang]}</Link>
         </div>
 
@@ -163,7 +163,7 @@ export default function Header({ lang }: { lang: Locale }) {
             <Link href={pathFor(lang, '#pricing')} className="mobile-nav-link" onClick={closeMobileMenu}>
               {ui.pricing[lang]}
             </Link>
-            <Link href={pathFor(lang, '#business')} className="mobile-nav-link" onClick={closeMobileMenu}>
+            <Link href={pathFor(lang, 'business')} className="mobile-nav-link" onClick={closeMobileMenu}>
               {ui.business[lang]}
             </Link>
             <Link href={pathFor(lang, 'company')} className="mobile-nav-link" onClick={closeMobileMenu}>

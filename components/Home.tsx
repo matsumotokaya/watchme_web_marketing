@@ -434,30 +434,6 @@ export default function Home({ lang }: { lang: Locale }) {
           </div>
         </section>
 
-        {/* Business */}
-        <section className="lp-section lp-night" id="business">
-          <div className="lp-container lp-split">
-            <div className="lp-split-main">
-              <div className="lp-head">
-                <p className="lp-eyebrow">{t.businessLabel}</p>
-                <h2 className="lp-title">{t.businessTitle}<br />{t.businessSubtitle}</h2>
-              </div>
-              <p className="lp-body">{t.businessIntro}</p>
-              <div className="lp-rows">
-                <div className="lp-row"><h3 className="lp-rowk">{t.access}</h3><p className="lp-rowv">{t.shared}</p></div>
-                <div className="lp-row"><h3 className="lp-rowk">{t.meetings}</h3><p className="lp-rowv">{t.support}</p></div>
-              </div>
-              <div className="lp-cta">
-                <Link href={pathFor(lang, 'contact')} className="lp-btn">{t.talk}</Link>
-              </div>
-              <p className="lp-note">{t.businessNote}</p>
-            </div>
-            <div className="lp-business-img">
-              <Image src="/images/lp/report_print.png" alt={t.businessAlt} width={1780} height={1834} />
-            </div>
-          </div>
-        </section>
-
         {/* Numbers */}
         <section className="lp-section lp-tint" id="numbers">
           <div className="lp-container">

@@ -45,4 +45,4 @@ export function middleware(req: NextRequest) {
   return response;
 }
 
-export const config = { matcher: ['/', '/(en|zh-Hant|zh-Hans|ko)/:path*', '/(about|company|contact|guide|resources|privacy|terms|use-cases)'] };
+export const config = { matcher: ['/', '/(en|zh-Hant|zh-Hans|ko)/:path*', '/(about|company|contact|guide|business|resources|privacy|terms|use-cases)'] };
