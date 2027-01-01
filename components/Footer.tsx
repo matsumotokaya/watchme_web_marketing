@@ -1,11 +1,11 @@
 import { CookieNotice } from './Preferences';
+import { ui } from '@/lib/ui';
 import { Locale, pathFor } from '@/lib/site';
 import Link from 'next/link';
 import AppDownload from './AppDownload';
 import Image from 'next/image';
 
 export default function Footer({ lang }: { lang: Locale }) {
-  const en = lang === 'en';
   return (
     <footer className="footer">
       <div className="container">
@@ -20,28 +20,28 @@ export default function Footer({ lang }: { lang: Locale }) {
                 height={50}
               />
             </div>
-            <p>{en ? 'Everyday conversations at a glance.' : 'いつもの会話を、ひと目で振り返る。'}</p>
+            <p>{ui.slogan[lang]}</p>
             <div className="footer-download">
               <AppDownload lang={lang} qr={false} />
             </div>
           </div>
           <div className="footer-links">
             <div className="link-group">
-              <h4>{en ? 'Product' : '製品'}</h4>
-              <Link href={pathFor(lang, '#features')}>{en ? 'How it works' : 'WatchMe とは'}</Link>
-              <Link href={pathFor(lang, 'guide')}>{en ? 'Guide' : '使い方'}</Link>
-              <Link href={pathFor(lang, '#privacy')}>{en ? 'Your recordings' : '録音データの扱い'}</Link>
-              <Link href={pathFor(lang, '#faq')}>{en ? 'FAQ' : 'よくある質問'}</Link>
-              <Link href={pathFor(lang, '#pricing')}>{en ? 'Pricing' : '料金'}</Link>
-              <Link href={pathFor(lang, '#business')}>{en ? 'For professionals' : '事業者の方へ'}</Link>
+              <h4>{ui.product[lang]}</h4>
+              <Link href={pathFor(lang, '#features')}>{ui.works[lang]}</Link>
+              <Link href={pathFor(lang, 'guide')}>{ui.guide[lang]}</Link>
+              <Link href={pathFor(lang, '#privacy')}>{ui.recordings[lang]}</Link>
+              <Link href={pathFor(lang, '#faq')}>{ui.faq[lang]}</Link>
+              <Link href={pathFor(lang, '#pricing')}>{ui.pricing[lang]}</Link>
+              <Link href={pathFor(lang, '#business')}>{ui.business[lang]}</Link>
             </div>
             <div className="link-group">
-              <h4>{en ? 'About us' : '企業'}</h4>
-              <Link href={pathFor(lang, 'company')}>{en ? 'Our approach' : '私たちの考え'}</Link>
-              <Link href={pathFor(lang, 'about')}>{en ? 'Company' : '会社概要'}</Link>
-              <Link href={pathFor(lang, 'privacy')}>{en ? 'Privacy Policy' : 'プライバシーポリシー'}</Link>
-              <Link href={pathFor(lang, 'terms')}>{en ? 'Terms of Use' : '利用規約'}</Link>
-              <Link href={pathFor(lang, 'contact')}>{en ? 'Contact' : 'お問い合わせ'}</Link>
+              <h4>{ui.about[lang]}</h4>
+              <Link href={pathFor(lang, 'company')}>{ui.approach[lang]}</Link>
+              <Link href={pathFor(lang, 'about')}>{ui.company[lang]}</Link>
+              <Link href={pathFor(lang, 'privacy')}>{ui.privacy[lang]}</Link>
+              <Link href={pathFor(lang, 'terms')}>{ui.terms[lang]}</Link>
+              <Link href={pathFor(lang, 'contact')}>{ui.contact[lang]}</Link>
             </div>
           </div>
         </div>

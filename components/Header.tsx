@@ -1,5 +1,6 @@
 'use client';
 
+import { ui } from '@/lib/ui';
 import { Locale, pathFor } from '@/lib/site';
 import { Languages } from './Preferences';
 import Link from 'next/link';
@@ -9,7 +10,6 @@ import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 
 export default function Header({ lang }: { lang: Locale }) {
-  const en = lang === 'en';
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
@@ -84,18 +84,18 @@ export default function Header({ lang }: { lang: Locale }) {
 
         {/* Desktop Menu */}
         <div className="nav-menu">
-          <Link href={pathFor(lang, '#features')} className="nav-link">{en ? 'How it works' : 'WatchMe とは'}</Link>
-          <Link href={pathFor(lang, '#faq')} className="nav-link">{en ? 'FAQ' : 'よくある質問'}</Link>
-          <Link href={pathFor(lang, '#pricing')} className="nav-link">{en ? 'Pricing' : '料金'}</Link>
-          <Link href={pathFor(lang, '#business')} className="nav-link">{en ? 'For professionals' : '事業者の方へ'}</Link>
-          <Link href={pathFor(lang, 'company')} className="nav-link">{en ? 'Our approach' : '私たちの考え'}</Link>
+          <Link href={pathFor(lang, '#features')} className="nav-link">{ui.works[lang]}</Link>
+          <Link href={pathFor(lang, '#faq')} className="nav-link">{ui.faq[lang]}</Link>
+          <Link href={pathFor(lang, '#pricing')} className="nav-link">{ui.pricing[lang]}</Link>
+          <Link href={pathFor(lang, '#business')} className="nav-link">{ui.business[lang]}</Link>
+          <Link href={pathFor(lang, 'company')} className="nav-link">{ui.approach[lang]}</Link>
         </div>
 
         <Languages lang={lang} />
         <button
           className={`mobile-menu-button ${isMobileMenuOpen ? 'open' : ''}`}
           onClick={toggleMobileMenu}
-          aria-label={isMobileMenuOpen ? (en ? 'Close' : '閉じる') : (en ? 'Menu' : 'メニュー')}
+          aria-label={isMobileMenuOpen ? (ui.close[lang]) : (ui.menu[lang])}
         >
           <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
             <line
@@ -123,7 +123,7 @@ export default function Header({ lang }: { lang: Locale }) {
           <button
             className="mobile-menu-button overlay-button open"
             onClick={closeMobileMenu}
-            aria-label={en ? 'Close' : '閉じる'}
+            aria-label={ui.close[lang]}
             style={{
               top: `${buttonPosition.top}px`,
               right: `${buttonPosition.right}px`,
@@ -148,22 +148,22 @@ export default function Header({ lang }: { lang: Locale }) {
           </button>
           <div className="mobile-menu-content">
             <Link href={pathFor(lang, '')} className="mobile-nav-link" onClick={closeMobileMenu}>
-              {en ? 'Home' : 'TOP'}
+              {ui.top[lang]}
             </Link>
             <Link href={pathFor(lang, '#features')} className="mobile-nav-link" onClick={closeMobileMenu}>
-              {en ? 'How it works' : 'WatchMe とは'}
+              {ui.works[lang]}
             </Link>
             <Link href={pathFor(lang, '#faq')} className="mobile-nav-link" onClick={closeMobileMenu}>
-              {en ? 'FAQ' : 'よくある質問'}
+              {ui.faq[lang]}
             </Link>
             <Link href={pathFor(lang, '#pricing')} className="mobile-nav-link" onClick={closeMobileMenu}>
-              {en ? 'Pricing' : '料金'}
+              {ui.pricing[lang]}
             </Link>
             <Link href={pathFor(lang, '#business')} className="mobile-nav-link" onClick={closeMobileMenu}>
-              {en ? 'For professionals' : '事業者の方へ'}
+              {ui.business[lang]}
             </Link>
             <Link href={pathFor(lang, 'company')} className="mobile-nav-link" onClick={closeMobileMenu}>
-              {en ? 'Our approach' : '私たちの考え'}
+              {ui.approach[lang]}
             </Link>
             <div className="mobile-menu-download" onClick={closeMobileMenu}>
               <AppDownload lang={lang} qr={false} />

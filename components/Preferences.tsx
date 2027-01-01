@@ -1,8 +1,9 @@
 'use client';
 
 import { usePathname } from 'next/navigation';
-import { useEffect, useState } from 'react';
-import { Locale, locales, pathFor, preference } from '@/lib/site';
+import { useEffect, useRef, useState } from 'react';
+import { ui } from '@/lib/ui';
+import { Locale, languageLabels, languageNames, locales, pathFor, preference } from '@/lib/site';
 
 const notice = 'wm-notice';
 function save(key: string, value: string) {
@@ -12,57 +13,80 @@ function save(key: string, value: string) {
 export function Languages({ lang }: { lang: Locale }) {
   const pathname = usePathname();
   const page = pathname.slice(pathFor(lang, '').length);
+  const [expanded, setExpanded] = useState(false);
+  const wrap = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!expanded) return;
+    function outside(event: PointerEvent) {
+      if (!wrap.current?.contains(event.target as Node)) setExpanded(false);
+    }
+    document.addEventListener('pointerdown', outside);
+    return () => document.removeEventListener('pointerdown', outside);
+  }, [expanded]);
   return (
-    <div className="languages" role="group" aria-label={lang === 'ja' ? '言語' : 'Language'}>
+    <div className="languages" ref={wrap}
+      onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) setExpanded(false); }}
+      onKeyDown={event => {
+        if (event.key === 'Escape') {
+          setExpanded(false);
+          wrap.current?.querySelector('button')?.focus();
+        }
+      }}>
+      <button type="button" aria-label={ui.language[lang] + ' · ' + languageNames[lang]}
+        aria-expanded={expanded} aria-controls="language-list" onClick={() => setExpanded(!expanded)}>
       <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
         <circle cx="12" cy="12" r="10" /><ellipse cx="12" cy="12" rx="4.5" ry="10" /><path d="M2 12h20" />
       </svg>
+        {languageLabels[lang]}
+        <svg width="12" height="8" viewBox="0 0 12 8" aria-hidden="true"><path d="m1 1 5 5 5-5" fill="none" stroke="currentColor" strokeWidth="1.6" /></svg>
+      </button>
+      <div hidden={!expanded} id="language-list">
       {locales.map(code => (
         <a key={code} href={pathFor(code, page) + (!page && code === 'ja' ? '?lang=ja' : '')}
-          hrefLang={code} lang={code} aria-label={code === 'ja' ? '日本語' : 'English'}
+          hrefLang={code} lang={code}
           aria-current={lang === code ? 'page' : undefined}
           onClick={event => {
             if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
             event.preventDefault();
             save(preference, code);
+            setExpanded(false);
+            if (lang === code) return;
             const target = new URL(event.currentTarget.href);
             const query = new URLSearchParams(location.search);
             query.delete('lang');
             query.forEach((value, key) => target.searchParams.append(key, value));
             target.hash = location.hash;
             location.assign(target);
-          }}>{code.toUpperCase()}</a>
+          }}>{languageNames[code]}</a>
       ))}
+      </div>
     </div>
   );
 }
 
 export function CookieNotice({ lang }: { lang: Locale }) {
-  const en = lang === 'en';
   const [open, setOpen] = useState(false);
   const [reset, setReset] = useState(false);
   useEffect(() => {
     setOpen(!document.cookie.split('; ').includes(notice + '=1'));
   }, []);
-  const title = en ? 'Cookie settings' : 'Cookie 設定';
+  const title = ui.cookies[lang];
   return (
     <>
       <button className="settings" onClick={() => { setReset(false); setOpen(true); }}>{title}</button>
       {open && <aside className="cookie-notice" aria-label={title}>
-        <p>{en
-          ? 'We use cookies for 180 days to remember your language choice and when you close this notice. We use no advertising or analytics cookies. Cloudflare measures visits and site performance without cookies.'
-          : '選んだ言語と、この案内を閉じたことを Cookie に180日間保存します。広告・分析用の Cookie は使いません。Cloudflare が Cookie を使わずにアクセス状況や表示速度などを計測します。'}{' '}
-          <a href={pathFor(lang, 'privacy') + '#cookies'}>{en ? 'Privacy Policy' : 'プライバシーポリシー'}</a>
+        <p>{ui.notice[lang]}{' '}
+          <a href={pathFor(lang, 'privacy') + '#cookies'}>{ui.privacy[lang]}</a>
         </p>
         <button className="settings" onClick={() => {
           save(preference, '');
           save(notice, '');
           setReset(true);
-        }}>{en ? 'Clear preferences' : '設定を消去'}</button>
+        }}>{ui.clear[lang]}</button>
         <button className="dismiss" onClick={() => { if (!reset) save(notice, '1'); setOpen(false); }}>
-          {en ? 'Close' : '閉じる'}
+          {ui.close[lang]}
         </button>
-        {reset && <p role="status">{en ? 'Cleared. Your next visit will use your browser language.' : '消去しました。次回トップではブラウザの言語を使います。'}</p>}
+        {reset && <p role="status">{ui.cleared[lang]}</p>}
       </aside>}
     </>
   );

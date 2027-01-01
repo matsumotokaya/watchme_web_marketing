@@ -4,13 +4,14 @@ import assert from 'node:assert/strict';
 const base = process.argv[2] || 'http://localhost:3000';
 const site = 'https://hey-watch.me';
 const routes = ['', 'guide', 'contact', 'about', 'company', 'use-cases', 'privacy', 'terms'];
+const prefixes = { ja: '/', en: '/en/', 'zh-Hant': '/zh-Hant/', 'zh-Hans': '/zh-Hans/', ko: '/ko/' };
 const pages = new Map();
 const links = new Set();
 const sitemap = await (await fetch(base + '/sitemap.xml')).text();
-assert.equal(sitemap.match(/<loc>/g)?.length, 16);
+assert.equal(sitemap.match(/<loc>/g)?.length, 40);
 for (const page of routes) {
-  for (const lang of ['ja', 'en']) {
-    const path = (lang === 'ja' ? '/' : '/en/') + page;
+  for (const lang of Object.keys(prefixes)) {
+    const path = prefixes[lang] + page;
     const res = await fetch(base + path, { headers: { 'Accept-Language': 'ja' }, redirect: 'manual' });
     assert.equal(res.status, 200, path);
     const html = (await res.text()).split('<script>self.__next_f')[0];
@@ -19,7 +20,7 @@ for (const page of routes) {
     assert.ok(html.includes('property="og:url" content="' + site + path + '"'), path);
     assert.ok(html.includes('name="description"'), path);
     assert.ok(sitemap.includes('<loc>' + site + path + '</loc>'), path);
-    for (const [code, prefix] of [['ja', '/'], ['en', '/en/']]) {
+    for (const [code, prefix] of Object.entries(prefixes)) {
       assert.ok(html.includes('hrefLang="' + code + '" href="' + site + prefix + page + '"'), path);
     }
     pages.set(path, html);
@@ -40,7 +41,13 @@ for (const href of links) {
   if (hash) assert.ok(html.includes('id="' + hash.slice(1) + '"'), href);
 }
 for (const [path, accept, cookie, expected, ua] of [
-  ['/', 'ja-JP', '', '/'], ['/', 'en', '', '/en/'], ['/', 'ko,ja;q=.5', '', '/en/'],
+  ['/', 'ko-KR', '', '/ko/'], ['/', 'zh', '', '/zh-Hans/'],
+  ['/', 'zh-Hant-CN', '', '/zh-Hant/'], ['/', 'zh-Hans-TW', '', '/zh-Hans/'],
+  ['/', 'zh-TW', '', '/zh-Hant/'], ['/', 'zh-HK', '', '/zh-Hant/'],
+  ['/', 'zh-MO', '', '/zh-Hant/'], ['/', 'zh-SG', '', '/zh-Hans/'],
+  ['/', 'zh-CN', '', '/zh-Hans/'], ['/', 'ko', 'zh-Hant', '/zh-Hant/'],
+  ['/ko', 'ja', 'en', '/ko/'], ['/zh-Hans/contact', 'ko', 'ja', '/zh-Hans/contact'],
+  ['/', 'ja-JP', '', '/'], ['/', 'en', '', '/en/'], ['/', 'fr,ja;q=.5', '', '/en/'],
   ['/', 'en;q=.3,ja;q=.8', '', '/'], ['/', 'ja', 'en', '/en/'], ['/', 'en', 'ja', '/'],
   ['/?lang=ja', 'en', 'en', '/'], ['/?lang=en', 'ja', 'ja', '/en/'],
   ['/en', 'ja', 'ja', '/en/'], ['/guide', 'en', 'en', '/guide'],
@@ -52,4 +59,4 @@ for (const [path, accept, cookie, expected, ua] of [
   assert.equal(res.status, 200);
   assert.equal(new URL(res.url).pathname, expected, path + ' ' + accept);
 }
-console.log('16 pages, metadata, sitemap, slash redirects, ' + links.size + ' internal links and 12 language checks passed');
+console.log('40 pages, metadata, sitemap, slash redirects, ' + links.size + ' internal links and 24 language checks passed');

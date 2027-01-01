@@ -6,17 +6,23 @@ function browserLanguage(value: string) {
     const [tag, weight] = entry.trim().split(/\s*;\s*q=/i);
     return { tag: tag.toLowerCase(), q: Number(weight ?? 1) };
   }).filter(item => item.q > 0).sort((a, b) => b.q - a.q);
-  return first?.tag.split('-')[0] === 'ja' ? 'ja' : 'en';
+  const [language, ...parts] = first?.tag.split('-') ?? [];
+  if (language === 'zh') {
+    if (parts.includes('hant')) return 'zh-Hant';
+    if (parts.includes('hans')) return 'zh-Hans';
+    return parts.some(p => ['tw', 'hk', 'mo'].includes(p)) ? 'zh-Hant' : 'zh-Hans';
+  }
+  return language === 'ja' || language === 'ko' ? language : 'en';
 }
 
 export function middleware(req: NextRequest) {
   const url = new URL(req.url);
   // Preserve the loopback origin when Next normalizes it to localhost.
   if (req.headers.get('host') === '127.0.0.1:' + url.port) url.hostname = '127.0.0.1';
-  // Keep Next's existing slashless Japanese URLs. /en/ is the English home.
+  // Keep Next's existing slashless Japanese URLs. Locale home pages end in a slash.
   if (url.pathname !== '/') {
     const path = url.pathname.replace(/\/+$/, '');
-    const canonical = path === '/en' ? '/en/' : path;
+    const canonical = locales.some(code => path === '/' + code && code !== 'ja') ? path + '/' : path;
     if (canonical === url.pathname) return NextResponse.next();
     url.pathname = canonical;
     return NextResponse.redirect(url, 308);
@@ -39,4 +45,4 @@ export function middleware(req: NextRequest) {
   return response;
 }
 
-export const config = { matcher: ['/', '/en/:path*', '/(about|company|contact|guide|privacy|terms|use-cases)'] };
+export const config = { matcher: ['/', '/(en|zh-Hant|zh-Hans|ko)/:path*', '/(about|company|contact|guide|privacy|terms|use-cases)'] };

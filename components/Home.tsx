@@ -3,6 +3,10 @@ import { home as ja } from '@/lib/home-ja';
 import { home as en } from '@/lib/home-en';
 import storiesJa from '@/lib/use-cases.json';
 import storiesEn from '@/lib/use-cases-en.json';
+import { home as hant } from '@/lib/home-zh-Hant';
+import { home as hans } from '@/lib/home-zh-Hans';
+import { home as ko } from '@/lib/home-ko';
+import { stories } from '@/lib/stories';
 import Image from 'next/image';
 import Link from 'next/link';
 import AppDownload from '../components/AppDownload';
@@ -17,8 +21,8 @@ const BASELINE_POINTS: [number, number][] = [
 const WAVE = [40, 70, 110, 60, 150, 220, 130, 90, 180, 260, 320, 240, 160, 100, 200, 280, 340, 260, 180, 120, 220, 300, 200, 140, 90, 170, 240, 150, 100, 60, 120, 80, 50, 30];
 
 export default function Home({ lang }: { lang: Locale }) {
-  const t = lang === 'ja' ? ja : en;
-  const copy = lang === 'ja' ? storiesJa : storiesEn;
+  const t = { ja, en, 'zh-Hant': hant, 'zh-Hans': hans, ko }[lang];
+  const copy = { ja: storiesJa, en: storiesEn, ...stories }[lang];
   const { SCENES, ABOUT, STEPS, BEFORE, VALUES, DATA, FAQ } = t;
   return (
     <main>
@@ -28,7 +32,7 @@ export default function Home({ lang }: { lang: Locale }) {
           <div className="lp-hero-inner">
             <div className="lp-hero-copy">
               <p className="lp-eyebrow">{t.heroLabel}</p>
-              <h1 className="lp-display"><span>{t.headline}</span>{lang === "en" && " "}<span>{t.subhead}</span></h1>
+              <h1 className="lp-display"><span>{t.headline}</span>{(lang === "en" || lang === "ko") && " "}<span>{t.subhead}</span></h1>
               <p className="lp-body lp-narrow">
                 {t.lead}
               </p>
