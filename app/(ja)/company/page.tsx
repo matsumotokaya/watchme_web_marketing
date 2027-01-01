@@ -1,7 +1,5 @@
-export const metadata = {
-  title: '私たちの考え - WatchMe',
-  description: '比べるのは、その子自身の「いつも」。WatchMe は診断も決めつけもせず、家族の会話を記録として残します。',
-};
+import { meta } from '@/lib/site';
+export const metadata = meta('ja', 'company', '私たちの考え - WatchMe', '比べるのは、その子自身の「いつも」。WatchMe は診断も決めつけもせず、家族の会話を記録として残します。');
 
 export default function CompanyPage() {
   return (

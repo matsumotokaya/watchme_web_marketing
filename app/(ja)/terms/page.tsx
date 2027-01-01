@@ -1,6 +1,5 @@
-export const metadata = {
-  title: '利用規約 - WatchMe',
-};
+import { meta } from '@/lib/site';
+export const metadata = meta('ja', 'terms', '利用規約 - WatchMe', 'WatchMe の利用条件、録音と共有、アカウントの管理について。');
 
 export default function TermsPage() {
   return (

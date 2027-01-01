@@ -1,12 +1,15 @@
 'use client';
 
+import { Locale, pathFor } from '@/lib/site';
+import { Languages } from './Preferences';
 import Link from 'next/link';
 import AppDownload from './AppDownload';
 import Image from 'next/image';
 import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 
-export default function Header() {
+export default function Header({ lang }: { lang: Locale }) {
+  const en = lang === 'en';
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
@@ -68,7 +71,7 @@ export default function Header() {
     <nav className={`navbar ${isScrolled ? 'scrolled' : ''}`}>
       <div className="nav-container">
         <div className="nav-logo">
-          <Link href="/">
+          <Link href={pathFor(lang, '')}>
             <Image
               src="/images/logo_watchme_001.svg"
               alt="WatchMe Logo"
@@ -81,18 +84,18 @@ export default function Header() {
 
         {/* Desktop Menu */}
         <div className="nav-menu">
-          <Link href="/#features" className="nav-link">WatchMe とは</Link>
-          <Link href="/#faq" className="nav-link">よくある質問</Link>
-          <Link href="/#pricing" className="nav-link">料金</Link>
-          <Link href="/#business" className="nav-link">事業者の方へ</Link>
-          <Link href="/company/" className="nav-link">私たちの考え</Link>
+          <Link href={pathFor(lang, '#features')} className="nav-link">{en ? 'How it works' : 'WatchMe とは'}</Link>
+          <Link href={pathFor(lang, '#faq')} className="nav-link">{en ? 'FAQ' : 'よくある質問'}</Link>
+          <Link href={pathFor(lang, '#pricing')} className="nav-link">{en ? 'Pricing' : '料金'}</Link>
+          <Link href={pathFor(lang, '#business')} className="nav-link">{en ? 'For professionals' : '事業者の方へ'}</Link>
+          <Link href={pathFor(lang, 'company')} className="nav-link">{en ? 'Our approach' : '私たちの考え'}</Link>
         </div>
 
-        {/* Mobile Menu Button */}
+        <Languages lang={lang} />
         <button
           className={`mobile-menu-button ${isMobileMenuOpen ? 'open' : ''}`}
           onClick={toggleMobileMenu}
-          aria-label={isMobileMenuOpen ? '閉じる' : 'メニュー'}
+          aria-label={isMobileMenuOpen ? (en ? 'Close' : '閉じる') : (en ? 'Menu' : 'メニュー')}
         >
           <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
             <line
@@ -120,7 +123,7 @@ export default function Header() {
           <button
             className="mobile-menu-button overlay-button open"
             onClick={closeMobileMenu}
-            aria-label="閉じる"
+            aria-label={en ? 'Close' : '閉じる'}
             style={{
               top: `${buttonPosition.top}px`,
               right: `${buttonPosition.right}px`,
@@ -144,26 +147,26 @@ export default function Header() {
             </svg>
           </button>
           <div className="mobile-menu-content">
-            <Link href="/" className="mobile-nav-link" onClick={closeMobileMenu}>
-              TOP
+            <Link href={pathFor(lang, '')} className="mobile-nav-link" onClick={closeMobileMenu}>
+              {en ? 'Home' : 'TOP'}
             </Link>
-            <Link href="/#features" className="mobile-nav-link" onClick={closeMobileMenu}>
-              WatchMe とは
+            <Link href={pathFor(lang, '#features')} className="mobile-nav-link" onClick={closeMobileMenu}>
+              {en ? 'How it works' : 'WatchMe とは'}
             </Link>
-            <Link href="/#faq" className="mobile-nav-link" onClick={closeMobileMenu}>
-              よくある質問
+            <Link href={pathFor(lang, '#faq')} className="mobile-nav-link" onClick={closeMobileMenu}>
+              {en ? 'FAQ' : 'よくある質問'}
             </Link>
-            <Link href="/#pricing" className="mobile-nav-link" onClick={closeMobileMenu}>
-              料金
+            <Link href={pathFor(lang, '#pricing')} className="mobile-nav-link" onClick={closeMobileMenu}>
+              {en ? 'Pricing' : '料金'}
             </Link>
-            <Link href="/#business" className="mobile-nav-link" onClick={closeMobileMenu}>
-              事業者の方へ
+            <Link href={pathFor(lang, '#business')} className="mobile-nav-link" onClick={closeMobileMenu}>
+              {en ? 'For professionals' : '事業者の方へ'}
             </Link>
-            <Link href="/company/" className="mobile-nav-link" onClick={closeMobileMenu}>
-              私たちの考え
+            <Link href={pathFor(lang, 'company')} className="mobile-nav-link" onClick={closeMobileMenu}>
+              {en ? 'Our approach' : '私たちの考え'}
             </Link>
             <div className="mobile-menu-download" onClick={closeMobileMenu}>
-              <AppDownload qr={false} />
+              <AppDownload lang={lang} qr={false} />
             </div>
           </div>
         </div>,

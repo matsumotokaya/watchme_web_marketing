@@ -1,0 +1,46 @@
+{
+  "intro": "Homework with a father and daughter. Dinner with a married couple. In two fictional interviews, we explore how people might use WatchMe.",
+  "note": "These interviews are fictional. The developer’s experience inspired the father’s story. The people and dialogue are invented. These stories are neither testimonials nor evidence of results.",
+  "consent": "Get permission from everyone present before recording. Respect children’s wishes and get their guardian’s consent too. Agree in advance on who can see the records and how much to share.",
+  "limits": "Records cover only the time you recorded. AI can mix up words and speakers. WatchMe can’t tell whether medication is working or whether someone has a disability. It cannot replace diagnosis or treatment.",
+  "cases": [
+    {
+      "id": "visit",
+      "label": "A father and daughter",
+      "speaker": "Father of an elementary school student",
+      "scene": "Starting math homework",
+      "title": "Now I can tell the doctor exactly what my daughter said back.",
+      "lead": "Whenever the doctor asks how she’s been, I end up talking about the big fight we had the night before.",
+      "why": "My daughter was diagnosed with autism and ADHD when she was four. She’s in elementary school now and her doctor has prescribed Concerta. I wanted to talk about whether anything had changed in our conversations at home since she started taking it. But when I tried to remember a whole month, all I could think of was our hardest day.",
+      "how": "I told her, “I’d like to ask your doctor how I can help you with homework.” On days she said yes, I got the family’s permission and recorded with WatchMe. I picked the same point each time, just as we started homework. Then I looked back at how she responded to me on different days.",
+      "dialog": [
+        ["Dad", "Shall we do the first one together?"],
+        ["Daughter", "No. I’ll do it myself."],
+        ["Dad", "Okay. I’ll be over there."],
+        ["Daughter", "Wait. Just read me the question. I’ll write the equation."]
+      ],
+      "insight": "I remembered it as the day she turned down my help. But when I read the next few lines on the timeline, there she was, telling me exactly what she wanted to do herself and where she needed help. I’d forgotten that part.",
+      "question": "Has that changed how you talk to her doctor?",
+      "change": "I bring a PDF of the monthly report to each appointment now. My daughter and I agreed on what I could share, and I made a note of her reply that day. “One day she asked me to read the question, all on her own. What should I look out for next?” I finally had a specific question to ask."
+    },
+    {
+      "id": "dinner",
+      "label": "A married couple",
+      "speaker": "A woman who lives with her husband",
+      "scene": "At dinner, talking about tomorrow’s plans",
+      "title": "I never actually said I wanted us to have dinner together.",
+      "lead": "I thought I was just asking what we should do about dinner the next day. Suddenly he was angry. Why did we always end up here?",
+      "why": "Was it how I asked? I’d even started wondering if something I’d read online about developmental disabilities might apply to him. But I couldn’t just say, “Why don’t you get checked out?” So I asked, “Where do you think we start talking past each other?” He said, “I’d like to know too.”",
+      "how": "We talked it through and agreed to record dinner with WatchMe. Only the two of us would see it, and we’d stop if either of us felt uncomfortable.",
+      "dialog": [
+        ["Wife", "Will you be late again tomorrow?"],
+        ["Husband", "This again? It’s work. I can’t help it."],
+        ["Wife", "Why are you talking to me like that?"],
+        ["Husband", "Because you said I’d be late again."]
+      ],
+      "insight": "I thought the fight started with “I can’t help it.” We went back one line on the timeline together. He said, “When you said ‘again,’ I felt like you were blaming me for yesterday too.” I told him I’d wanted us to eat together and was wondering if I should wait. He looked surprised. “Oh, that’s what you were asking?”",
+      "question": "How did you ask the next time?",
+      "change": "I tried, “I’d love to have dinner together tomorrow. What time do you think you’ll be home?” He said, “I’m not sure yet, but I’ll text you in the afternoon.” That day we actually got to plan dinner."
+    }
+  ]
+}

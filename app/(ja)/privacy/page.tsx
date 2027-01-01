@@ -1,6 +1,5 @@
-export const metadata = {
-  title: 'プライバシーポリシー - WatchMe',
-};
+import { meta } from '@/lib/site';
+export const metadata = meta('ja', 'privacy', 'プライバシーポリシー - WatchMe', 'WatchMe の個人情報、録音データの取り扱いと保存期間について。');
 
 // Keep in sync with the in-app policy (ios-watchme PrivacyPolicyView.swift).
 export default function PrivacyPage() {
@@ -42,6 +41,11 @@ export default function PrivacyPage() {
             <li>デバイスの識別情報、プッシュ通知のための識別子、録音の保存や通知の既読状況、お問い合わせ・不具合報告の内容とアプリや端末のバージョン情報</li>
           </ul>
           <p>録音には、利用者本人のほか、ご家族やお子さまなど、その場にいる方の声が含まれます。</p>
+
+          <p><strong>【本ウェブサイトでのお問い合わせ】</strong></p>
+          <ul>
+            <li>お名前、メールアドレス、お問い合わせ内容（回答のために使用します）</li>
+          </ul>
 
           <p><strong>【本ウェブサイトでのアーリーアクセスのお申し込み】</strong></p>
           <ul>
@@ -159,13 +163,14 @@ export default function PrivacyPage() {
 
           <p><strong>【Resend】</strong></p>
           <ul>
-            <li>アーリーアクセスのお申し込みを当社の窓口へ知らせるメールの送信</li>
+            <li>お問い合わせやアーリーアクセスのお申し込みを当社の窓口へ知らせるメールの送信</li>
             <li>プライバシーポリシー: <a href="https://resend.com/legal/privacy-policy" target="_blank" rel="noopener noreferrer">https://resend.com/legal/privacy-policy</a></li>
           </ul>
         </div>
 
         <div className="policy-section">
-          <h2>6. Cookie などの使用</h2>
+          <h2 id="cookies">6. Cookie などの使用</h2>
+          <p>本ウェブサイトでは、選択した言語と案内を閉じたことを Cookie に180日間保存します。フッターの「Cookie 設定」から両方を消去できます。公開サイトでは Cloudflare が Cookie を使わずにアクセス状況や表示速度などを計測します。</p>
           <p>iPhone のアプリは Cookie を使いません。レポートを表示するサイト（https://app.hey-watch.me）は、ログインの状態を保つために、ブラウザの保存領域（Cookie に類する技術）を使います。</p>
           <p>本アプリと本ウェブサイトは、広告のため、または利用状況を分析するための Cookie を使っていません。</p>
         </div>

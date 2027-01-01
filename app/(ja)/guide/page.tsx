@@ -1,9 +1,7 @@
+import { meta } from '@/lib/site';
 import Link from 'next/link';
 
-export const metadata = {
-  title: '使い方 - WatchMe',
-  description: 'WatchMe の使い方。録音のしかた、結果の見かた、使える時間、データの扱い。',
-};
+export const metadata = meta('ja', 'guide', '使い方 - WatchMe', 'WatchMe の使い方。録音のしかた、結果の見かた、使える時間、データの扱い。');
 
 // The page the welcome mail points to (platform docs/release.md, the section on the mails).
 export default function GuidePage() {
@@ -20,7 +18,7 @@ export default function GuidePage() {
         </p>
 
         <p className="policy-intro">
-          <Link className="underline" href="/use-cases/">父と娘、夫婦のユースケースを読む（フィクション） →</Link>
+          <Link className="underline" href="/use-cases">父と娘、夫婦のユースケースを読む（フィクション） →</Link>
         </p>
 
         <div className="policy-section">
@@ -68,14 +66,14 @@ export default function GuidePage() {
           <ul>
             <li>録音した音声は、分析が終わってから 3 日で削除します。場面を聞き直すために残す設定にもできます。</li>
             <li>アカウントを削除すると、録音、分析の結果、プロフィールはすべて削除されます。</li>
-            <li>くわしくは<a href="/privacy/">プライバシーポリシー</a>と<a href="/terms/">利用規約</a>をご覧ください。</li>
+            <li>くわしくは<a href="/privacy">プライバシーポリシー</a>と<a href="/terms">利用規約</a>をご覧ください。</li>
           </ul>
         </div>
 
         <div className="policy-section">
           <h2>お問い合わせ</h2>
           <p>
-            ご質問やお困りのことは、<a href="/contact/">お問い合わせ</a>のページ、または <a href="mailto:support@hey-watch.me">support@hey-watch.me</a> までお寄せください。
+            ご質問やお困りのことは、<a href="/contact">お問い合わせ</a>のページ、または <a href="mailto:support@hey-watch.me">support@hey-watch.me</a> までお寄せください。
           </p>
         </div>
       </div>

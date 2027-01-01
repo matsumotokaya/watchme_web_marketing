@@ -1,8 +1,7 @@
+import { meta } from '@/lib/site';
 import ContactForm from '@/components/ContactForm';
 
-export const metadata = {
-  title: 'お問い合わせ - WatchMe',
-};
+export const metadata = meta('ja', 'contact', 'お問い合わせ - WatchMe', 'WatchMe に関するご質問・ご相談はこちらから。');
 
 export default function ContactPage() {
   return (
@@ -16,7 +15,7 @@ export default function ContactPage() {
           WatchMe に関するご質問・ご相談は、下のフォームからお送りください。内容を確認のうえ、ご入力いただいたメールアドレスにご返信します。メールでのご連絡は support@hey-watch.me でも受け付けています。
         </p>
 
-        <ContactForm />
+        <ContactForm lang="ja" />
       </div>
     </main>
   );

@@ -1,0 +1,55 @@
+// Run after next start with node tests/locales.mjs http://localhost:3000
+import assert from 'node:assert/strict';
+
+const base = process.argv[2] || 'http://localhost:3000';
+const site = 'https://hey-watch.me';
+const routes = ['', 'guide', 'contact', 'about', 'company', 'use-cases', 'privacy', 'terms'];
+const pages = new Map();
+const links = new Set();
+const sitemap = await (await fetch(base + '/sitemap.xml')).text();
+assert.equal(sitemap.match(/<loc>/g)?.length, 16);
+for (const page of routes) {
+  for (const lang of ['ja', 'en']) {
+    const path = (lang === 'ja' ? '/' : '/en/') + page;
+    const res = await fetch(base + path, { headers: { 'Accept-Language': 'ja' }, redirect: 'manual' });
+    assert.equal(res.status, 200, path);
+    const html = (await res.text()).split('<script>self.__next_f')[0];
+    assert.ok(html.includes('<html lang="' + lang + '"'), path);
+    assert.ok(html.includes('rel="canonical" href="' + site + path + '"'), path);
+    assert.ok(html.includes('property="og:url" content="' + site + path + '"'), path);
+    assert.ok(html.includes('name="description"'), path);
+    assert.ok(sitemap.includes('<loc>' + site + path + '</loc>'), path);
+    for (const [code, prefix] of [['ja', '/'], ['en', '/en/']]) {
+      assert.ok(html.includes('hrefLang="' + code + '" href="' + site + prefix + page + '"'), path);
+    }
+    pages.set(path, html);
+    for (const [, href] of html.matchAll(/<a [^>]*href="([^"]+)"/g)) {
+      if (href.startsWith('/') || href.startsWith('#')) links.add(new URL(href, base + path).href);
+    }
+    if (page) {
+      const slash = await fetch(base + path + '/', { redirect: 'manual' });
+      assert.equal(slash.status, 308, path);
+      assert.equal(new URL(slash.headers.get('location'), base).pathname, path);
+    }
+  }
+}
+for (const href of links) {
+  const { pathname, hash } = new URL(href);
+  const html = pages.get(pathname) ?? (pathname.endsWith('/') && pages.get(pathname.slice(0, -1)));
+  assert.ok(html, href);
+  if (hash) assert.ok(html.includes('id="' + hash.slice(1) + '"'), href);
+}
+for (const [path, accept, cookie, expected, ua] of [
+  ['/', 'ja-JP', '', '/'], ['/', 'en', '', '/en/'], ['/', 'ko,ja;q=.5', '', '/en/'],
+  ['/', 'en;q=.3,ja;q=.8', '', '/'], ['/', 'ja', 'en', '/en/'], ['/', 'en', 'ja', '/'],
+  ['/?lang=ja', 'en', 'en', '/'], ['/?lang=en', 'ja', 'ja', '/en/'],
+  ['/en', 'ja', 'ja', '/en/'], ['/guide', 'en', 'en', '/guide'],
+  ['/en/guide', 'ja', 'ja', '/en/guide'], ['/', 'en', '', '/', 'Googlebot'],
+]) {
+  const res = await fetch(base + path, { headers: {
+    'Accept-Language': accept, Cookie: 'wm-language=' + cookie, 'User-Agent': ua || 'Browser',
+  } });
+  assert.equal(res.status, 200);
+  assert.equal(new URL(res.url).pathname, expected, path + ' ' + accept);
+}
+console.log('16 pages, metadata, sitemap, slash redirects, ' + links.size + ' internal links and 12 language checks passed');

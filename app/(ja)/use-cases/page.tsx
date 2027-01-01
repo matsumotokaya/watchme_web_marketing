@@ -1,12 +1,10 @@
+import { meta } from '@/lib/site';
 import Image from 'next/image';
 import Link from 'next/link';
 import copy from '@/lib/use-cases.json';
 import styles from './stories.module.css';
 
-export const metadata = {
-  title: '父と娘、夫婦のユースケース | WatchMe',
-  description: copy.intro,
-};
+export const metadata = meta('ja', 'use-cases', '父と娘、夫婦のユースケース | WatchMe', copy.intro);
 
 export default function UseCases() {
   return (

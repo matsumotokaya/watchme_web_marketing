@@ -1,7 +1,5 @@
-export const metadata = {
-  title: '会社概要 - WatchMe',
-  description: 'WatchMe を運営する WatchMe Team のビジョン。ニューロダイバーシティの実現。',
-};
+import { meta } from '@/lib/site';
+export const metadata = meta('ja', 'about', '会社概要 - WatchMe', 'WatchMe を運営する WatchMe Team のビジョン。ニューロダイバーシティの実現。');
 
 // The company page. Not incorporated yet (2026-12): for now it carries the vision only.
 export default function AboutPage() {
