@@ -1,0 +1,32 @@
+.page { max-width: 1120px; margin: auto; padding: 150px 32px 100px; color: #19241f; }
+.page h1 { font-size: clamp(32px, 4vw, 48px); font-weight: 900; line-height: 1.35; }
+.page > p { margin: 14px 0 36px; font-size: 17px; line-height: 1.8; color: #45524c; }
+.page a { color: #00693f; text-decoration: none; font-size: 15px; font-weight: 700; }
+.page a:hover, .page a:focus-visible { text-decoration: underline; text-underline-offset: 4px; }
+.feature { display: grid; grid-template-columns: 58fr 42fr; gap: 4%; align-items: center; background:#eff7f2; padding: 28px; border-radius: 24px; margin-bottom: 64px; }
+.player { aspect-ratio: 16/9; min-width: 0; position: relative; border-radius: 14px; overflow: hidden; background: #111; }
+.player iframe, .player button { position: absolute; inset: 0; width: 100%; height: 100%; border: none; padding: 0; cursor: pointer; }
+.player button:focus-visible { outline: 4px solid #00aa64; outline-offset: -5px; }
+.page img { display: block; width: 100%; height: auto; }
+.player svg { position: absolute; width: min(68px, 16%); inset: 0; margin: auto; }
+.label { font-size: 14px; font-weight: 700; color: #00693f; letter-spacing: .08em; }
+.feature h2 { margin: 12px 0 22px; font-size: clamp(20px, 2.1vw, 26px); line-height: 1.55; font-weight: 900; word-break: auto-phrase; }
+.row, .byline { display: flex; align-items: center; gap: 12px; }
+.row { justify-content: space-between; flex-wrap: wrap; margin-bottom: 24px; }
+.row h2 { font-size: 30px; font-weight: 900; }
+.list { padding: 0; margin: 0; list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 44px 32px; }
+.list a { display: block; color: inherit; }
+.list img { border-radius: 14px; }
+.byline { margin: 16px 0 8px; font-size: 14px; color: #00693f; }
+.byline time { color: #58655e; font-size: 13px; font-weight: 500; }
+.byline span { margin-left: auto; font-size: 18px; }
+.list h3 { font-size: 20px; line-height: 1.6; overflow-wrap: anywhere; }
+@media(max-width: 800px) {
+  .page { padding: 118px 20px 72px; }
+  .page > p { font-size: 16px; margin: 10px 0 24px; }
+  .feature { grid-template-columns: 1fr; gap: 18px; padding: 14px 14px 22px; margin-bottom: 40px; border-radius: 18px; }
+  .feature h2 { margin: 6px 0 12px; }
+  .row h2 { font-size: 24px; }
+  .list { grid-template-columns: 1fr; gap: 34px; }
+  .list h3 { font-size: 18px; }
+}

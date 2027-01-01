@@ -69,3 +69,11 @@ corporate-site/
 - **リポジトリ**: GitHub (`matsumotokaya/watchme_web_marketing`)
 - **ドメイン**: Vercel管理
 - **CI/CD**: GitHub → Vercel自動デプロイ
+
+## お役立ち情報の更新（/resources）
+
+5言語共通の掲載内容は `lib/resources.json` に手動で記入する。タイトルは日本語の原題のまま。RSS・API・CMSの設定は不要。
+
+- 最新動画は `video` の `id`（YouTube URLの v= の値）と `title` を差し替え、サムネイルを `public/images/resources/<id>.jpg` に置く。埋め込み可能であることを確認する。クリック後にYouTubeのプレイヤーを読み込む。
+- noteは `articles` の先頭に `id`（WKFLの記事URL末尾の n から始まる文字列）、`title`、`date`（日本の公開日 YYYY-MM-DD）を追加する。表示順は配列順。記事の見出し画像を `public/images/resources/<id>.png` に置く。使用権のある画像を使い、形式と拡張子を合わせる。
+- `npm run build` 後にPCとスマートフォンで見出し・画像・プレイヤー・外部リンクを確認し、通常のリリース手順で反映する。

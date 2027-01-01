@@ -1,3 +1,4 @@
+import Resources, { resourceMetadata } from '@/components/Resources';
 import Developer from '@/components/Developer';
 import ContactForm from '@/components/ContactForm';
 import Stories from '@/components/Stories';
@@ -12,6 +13,7 @@ export const generateStaticParams = () => pages.filter(Boolean).map(page => ({ p
 
 export async function generateMetadata({ params }: Props) {
   const { locale, page } = getRoute(await params);
+  if (page === 'resources') return resourceMetadata(locale);
   const t = content[locale];
   const labels = {
     company: [ui.approach[locale], t.company.body[0]],
@@ -31,6 +33,7 @@ const email = <a href="mailto:support@hey-watch.me">support@hey-watch.me</a>;
 export default async function LocalizedPage({ params }: Props) {
   const { locale: lang, page } = getRoute(await params);
   const t = content[lang];
+  if (page === 'resources') return <Resources lang={lang} />;
   if (page === 'use-cases') return <Stories lang={lang} />;
   if (page === 'about' || page === 'company') {
     return (

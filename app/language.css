@@ -77,3 +77,9 @@ html:is(:lang(ko),:lang(zh)) .vision-title { font-size:clamp(28px,5vw,48px); }
 html:is(:lang(ko),:lang(zh)) .availability { margin-top:12px; font-size:14px; line-height:1.6; }
 html:is(:lang(ko),:lang(zh)) .mobile-menu-download { color:white; }
 html:is(:lang(ko),:lang(zh)) .footer-links { grid-template-columns:repeat(2,minmax(0,1fr)); }
+
+@media (min-width: 1001px) and (max-width: 1200px) {
+  .nav-menu { gap: 18px; }
+  .nav-link { white-space: nowrap; font-size: 14px; }
+  .languages { margin-left: 18px; }
+}

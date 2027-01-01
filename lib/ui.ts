@@ -1,6 +1,7 @@
 import { Locale } from './site';
 
 export const ui = {
+  resources: {ja:'お役立ち情報', en:'Resources', 'zh-Hans':'实用资讯', 'zh-Hant':'實用資訊', ko:'유용한 정보'},
   works: {"ja": "WatchMe とは", "en": "How it works", "zh-Hans": "认识 WatchMe", "zh-Hant": "認識 WatchMe", "ko": "WatchMe 소개"},
   faq: {"ja": "よくある質問", "en": "FAQ", "zh-Hans": "常见问题", "zh-Hant": "常見問題", "ko": "자주 묻는 질문"},
   pricing: {"ja": "料金", "en": "Pricing", "zh-Hans": "费用", "zh-Hant": "費用", "ko": "요금"},
