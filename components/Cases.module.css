@@ -77,3 +77,29 @@
   .body h2 { margin:40px 0 16px; }
   .body figure { margin:24px 0; }
 }
+
+.cover[data-theme=support] { background:#f7dce5; }
+.supportNote { position:absolute; left:5%; top:29%; border-radius:3cqw; color:#83354e; background:white; padding:3cqw; font-size:3.6cqw; font-weight:700; line-height:1.45; }
+.supportNote b { font-size:6cqw; }
+.controls { display:flex; justify-content:flex-end; gap:10px; align-items:center; margin-bottom:18px; }
+.controls span { font:700 14px/1 var(--font-jp),sans-serif; font-variant-numeric:tabular-nums; margin-right:6px; }
+.controls button { cursor:pointer; width:44px; height:44px; background:#006b41; color:white; border:0; border-radius:50%; font-size:22px; }
+.controls button:disabled { background:#dfe9e2; color:#66736b; cursor:default; }
+.carousel { min-width:0; }
+.carousel .grid:has(> .card) {
+  --count:3;
+  --gap:32px;
+  grid-template-columns:none;
+  grid-template-rows:repeat(5,auto);
+  grid-auto-flow:column;
+  grid-auto-columns:calc((100% + var(--gap)) / var(--count) - var(--gap));
+  gap:0 var(--gap);
+  overflow-x:auto;
+  scroll-snap-type:x mandatory;
+  scrollbar-width:none;
+}
+.carousel .card { grid-row:span 5; scroll-snap-align:start; }
+.carousel .card:focus-visible { outline:3px solid #006b41; outline-offset:-3px; }
+@media(prefers-reduced-motion:no-preference) { .carousel .grid { scroll-behavior:smooth; } }
+@media(max-width:960px) { .carousel .grid:has(> .card) { --count:2; } }
+@media(max-width:740px) { .carousel .grid:has(> .card) { --count:1; --gap:18px; } }

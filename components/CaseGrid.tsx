@@ -28,14 +28,14 @@ export function Cover({ item }: { item: Story }) {
         </div>
         <div className={s.question}>写真だったら、<br />私が撮りましょうか？</div>
       </>
-    ) : item.anchor === 'visit' ? (
+    ) : item.anchor === 'visit' || item.anchor === 'support' ? (
       <div className={s.sheet}>
-        <Image src="/images/stories/monthly-report-sample-01.png" alt="" width={1840} height={2250} />
+        <Image src={`/images/stories/monthly-report-sample-${item.id}.png`} alt="" width={1840} height={2250} />
       </div>
     ) : (
       <div className={s.dialogue}><span>ああ、まあ。</span><span>結局、どう思うの？</span><span>え、何が？</span></div>
     )}
-    {item.anchor !== 'restaurant' && <Image className={s.face} src={`/images/stories/${item.anchor}.svg`} width={180} height={180} alt="" />}
+    {item.anchor === 'support' ? <div className={s.supportNote}>夕食の記録<br /><b>30</b>分 × <b>30</b>日</div> : item.anchor !== 'restaurant' && <Image className={s.face} src={`/images/stories/${item.anchor}.svg`} width={180} height={180} alt="" />}
   </div>;
 }
 
