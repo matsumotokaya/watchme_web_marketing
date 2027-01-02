@@ -9,7 +9,7 @@ export const pricing = {
     allowanceTitle: "無料枠について",
     allowanceNote: "無料枠は登録時の一度限りです。新規の付与を休止する場合も、登録済みの方の残り時間は変わりません。使い切っても、記録はいつでも見られます。動画や音声の取り込みも、同じように数えます。",
     included: "使える機能",
-    features: "録音の絵、1 日の要約、週や月のレポート、共有。すべての機能をお使いいただけます。",
+    features: "録音ごとのタイムライン、1 日の要約、週や月のレポート、共有。すべての機能をお使いいただけます。",
   },
   "en": {
     pricingLabel: "Pricing",
@@ -21,7 +21,7 @@ export const pricing = {
     allowanceTitle: "About your free time",
     allowanceNote: "Free time is a one-time allowance. If we pause new allowances, you keep your remaining minutes. You can still view your records after you run out. Imported video and audio count toward the same limit.",
     included: "What’s included",
-    features: "All features, including visual timelines, daily summaries, weekly and monthly reports, and sharing.",
+    features: "All features, including a timeline for each recording, daily summaries, weekly and monthly reports, and sharing.",
   },
   "zh-Hant": {
     pricingLabel: "費用",
@@ -33,7 +33,7 @@ export const pricing = {
     allowanceTitle: "關於免費時間",
     allowanceNote: "免費時間僅在註冊時贈送一次。暫停贈送也不會影響已有使用者的剩餘時間。用完後仍可檢視記錄。匯入音訊或影片同樣會扣除時間。",
     included: "可用功能",
-    features: "對話時間線、每日摘要、週報、月報、共享等全部功能。",
+    features: "每次錄音的時間線、每日摘要、週報、月報、共享等全部功能。",
   },
   "zh-Hans": {
     pricingLabel: "费用",
@@ -45,7 +45,7 @@ export const pricing = {
     allowanceTitle: "关于免费时长",
     allowanceNote: "免费时长仅在注册时赠送一次。暂停赠送也不会影响已有用户的剩余时长。用完后仍可查看记录。导入音频或视频同样会扣除时长。",
     included: "可用功能",
-    features: "对话时间线、每日摘要、周报、月报、共享等全部功能。",
+    features: "每次录音的时间线、每日摘要、周报、月报、共享等全部功能。",
   },
   "ko": {
     pricingLabel: "요금",
@@ -57,6 +57,6 @@ export const pricing = {
     allowanceTitle: "무료 시간 안내",
     allowanceNote: "무료 시간은 가입할 때 한 번만 제공해요. 신규 지급이 중단돼도 기존 사용자의 남은 시간은 그대로예요. 다 써도 기록을 볼 수 있어요. 영상과 오디오를 불러올 때도 같은 기준으로 차감해요.",
     included: "제공 기능",
-    features: "녹음 타임라인, 하루 요약, 주간·월간 보고서, 공유 등 모든 기능을 이용할 수 있어요.",
+    features: "녹음별 타임라인, 하루 요약, 주간·월간 보고서, 공유 등 모든 기능을 이용할 수 있어요.",
   },
 };
