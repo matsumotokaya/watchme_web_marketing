@@ -8,8 +8,7 @@ const prefixes = { ja: '/', en: '/en/', 'zh-Hant': '/zh-Hant/', 'zh-Hans': '/zh-
 const pages = new Map();
 const links = new Set();
 const sitemap = await (await fetch(base + '/sitemap.xml')).text();
-const details = ['/use-cases/father-son', '/use-cases/couple', '/use-cases/restaurant'];
-assert.ok(!sitemap.includes('/use-cases/family-support'));
+const details = ['/use-cases/father-son', '/use-cases/couple', '/use-cases/restaurant', '/use-cases/family-support'];
 assert.equal(sitemap.match(/<loc>/g)?.length, routes.length * Object.keys(prefixes).length + details.length);
 for (const path of details) {
   const res = await fetch(base + path);
@@ -52,6 +51,9 @@ for (const page of routes) {
       assert.equal(new URL(slash.headers.get('location'), base).pathname, path);
     }
   }
+}
+for (const path of ['/', '/use-cases']) {
+  for (const detail of details) assert.ok(pages.get(path).includes('href="' + detail + '"'), path + ' → ' + detail);
 }
 for (const href of links) {
   const { pathname, hash } = new URL(href);

@@ -5,6 +5,7 @@ import { Locale, origin, pathFor } from '@/lib/site';
 import { home as ja } from '@/lib/home-ja';
 import { home as en } from '@/lib/home-en';
 import { CaseGrid } from './CaseGrid';
+import CaseCarousel from './CaseCarousel';
 import articles from '@/lib/case-articles.json';
 import storiesEn from '@/lib/use-cases-en.json';
 import { home as hant } from '@/lib/home-zh-Hant';
@@ -89,7 +90,7 @@ export default function Home({ lang }: { lang: Locale }) {
               </div>
               <Link className="lp-bodyb" href={pathFor(lang, 'use-cases')}>{t.readBoth}</Link>
             </> : <>
-              <CaseGrid items={articles.slice(0, 3)} />
+              <CaseCarousel><CaseGrid items={articles} /></CaseCarousel>
               <Link className="lp-bodyb" href="/use-cases">活用事例をすべて見る →</Link>
             </>}
           </div>
