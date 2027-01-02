@@ -91,7 +91,7 @@ export default function Home({ lang }: { lang: Locale }) {
               <Link className="lp-bodyb" href={pathFor(lang, 'use-cases')}>{t.readBoth}</Link>
             </> : <>
               <CaseCarousel><CaseGrid items={articles} /></CaseCarousel>
-              <Link className="lp-bodyb" href="/use-cases">活用事例をすべて見る →</Link>
+              <Link className="lp-all-cases" href="/use-cases">活用事例をすべて見る →</Link>
             </>}
           </div>
         </section>

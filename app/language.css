@@ -58,10 +58,10 @@ html[lang=en] .lp .lp-hero-copy .lp-body { line-height:1.65; }
 .footer:has(.cookie-notice) { padding-bottom: calc(var(--notice-height, 180px) + 32px); }
 .languages { position:relative; }
 .languages button { display:flex; align-items:center; gap:7px; padding:12px 4px; color:inherit; font:inherit; cursor:pointer; background:none; border:0; }
-#language-list { position:absolute; top:100%; right:0; width:168px; border:1px solid #d2dcd6; border-radius:14px; padding:6px; background:white; box-shadow:0 8px 32px #122d201f; }
-#language-list a { display:block; padding:14px; border:0; border-radius:8px; text-decoration:none; font-size:15px; }
-#language-list a:hover, #language-list a[aria-current] { background:#e8f5ed; color:#006841; }
-#language-list a[aria-current]::after { content:'✓'; float:right; }
+.language-list { position:absolute; top:100%; right:0; width:168px; border:1px solid #d2dcd6; border-radius:14px; padding:6px; background:white; box-shadow:0 8px 32px #122d201f; }
+.languages .language-list a { display:block; padding:14px; border:0; border-radius:8px; text-decoration:none; font-size:15px; }
+.languages .language-list a:hover, .language-list a[aria-current] { background:#e8f5ed; color:#006841; }
+.languages .language-list a[aria-current]::after { content:'✓'; float:right; }
 html:lang(ko) body { --font-jp:'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo',sans-serif; word-break:keep-all; overflow-wrap:anywhere; }
 html:lang(zh-Hant) body { --font-jp:'Noto Sans TC','Microsoft JhengHei','PingFang TC',sans-serif; }
 html:lang(zh-Hans) body { --font-jp:'Noto Sans SC','Microsoft YaHei','PingFang SC',sans-serif; }
@@ -112,4 +112,14 @@ html:is(:lang(ko),:lang(zh)) .mobile-menu-download { color:white; }
 @media (max-width: 820px) {
   .cookie-notice p { flex-basis: 100%; }
   .cookie-notice .dismiss { padding: 10px 14px; }
+}
+
+.mobile-menu-overlay > .languages { display:none; }
+@media (max-width:768px) {
+  .nav-container > .languages { display:none; }
+  .mobile-menu-overlay > .languages {
+    display:flex; position:absolute; top:33px; left:36px;
+    margin:0; color:white; z-index:1;
+  }
+  .mobile-menu-overlay .language-list { left:0; right:auto; }
 }

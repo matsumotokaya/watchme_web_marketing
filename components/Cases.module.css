@@ -36,7 +36,7 @@
 .card :is(h2,h3) { font-size:clamp(19px,1.58vw,22px); margin:8px 0 12px; }
 .card .label { margin-top:21px; }
 .summary { color:#49564e; font-size:16px; }
-.more { display:inline-block; margin-top:16px; }
+.more { align-self:flex-end; text-align:right; margin-top:10px; color:#171914; font-size:14px; font-weight:500; }
 .cover { position:relative; container-type:inline-size; aspect-ratio:16/9; overflow:hidden; background:#ccece0; border-radius:18px; }
 .face { position:absolute; width:34%; height:auto; left:7%; bottom:15%; border:1.35cqw solid white; border-radius:50%; }
 .sheet { position:absolute; width:52%; left:43%; top:10%; transform:rotate(8deg); box-shadow:0 1cqw 4cqw #163b2a26; overflow:hidden; }
@@ -103,3 +103,43 @@
 @media(prefers-reduced-motion:no-preference) { .carousel .grid { scroll-behavior:smooth; } }
 @media(max-width:960px) { .carousel .grid:has(> .card) { --count:2; } }
 @media(max-width:740px) { .carousel .grid:has(> .card) { --count:1; --gap:18px; } }
+
+.controls .pause,.progress { display:none; }
+@media(max-width:740px) {
+  .carousel { position:relative; }
+  .controls {
+    position:absolute; inset:0 0 auto; aspect-ratio:16/9; z-index:1;
+    pointer-events:none; justify-content:space-between; margin:0;
+  }
+  .controls span { display:none; }
+  .controls button {
+    pointer-events:auto; border:5px solid transparent; background:#fff;
+    background-clip:padding-box; color:#17211b; font:20px/1 sans-serif;
+    filter:drop-shadow(0 2px 4px #102e2026);
+  }
+  .controls button:first-of-type { translate:-11px; }
+  .controls button:nth-of-type(2) { translate:11px; }
+  .carousel .summary { line-height:1.7; }
+}
+@keyframes countdown { to { transform:scaleX(0); } }
+@media(max-width:740px) and (prefers-reduced-motion:no-preference) {
+  .controls .pause {
+    display:grid; place-items:center; position:absolute; top:100%; right:-8px;
+    margin-top:10px; filter:none; background:none; color:#45564c;
+  }
+  .progress {
+    display:block; position:absolute; top:calc(100% + 8px); width:100%; height:3px;
+    border-radius:3px; overflow:hidden; background:#d3e3da;
+  }
+  .progress div { height:100%; background:#00804b; transform-origin:left; animation:countdown 5s linear forwards; }
+  .carousel .label { padding-right:34px; letter-spacing:.035em; }
+}
+
+@media(max-width:768px) {
+  .indexTitle,.intro h1,.body h2,.card :is(h2,h3),.related>h2 { text-wrap:wrap; word-break:normal; }
+  .card :is(h2,h3) { font-size:clamp(18px,4.6vw,19px); }
+  .card :is(h2,h3) span,.intro h1 span { display:inline; }
+}
+@media(max-width:740px) {
+  .carousel .summary { flex:none; }
+}

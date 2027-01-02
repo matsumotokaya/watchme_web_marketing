@@ -1,7 +1,7 @@
 'use client';
 
 import { usePathname } from 'next/navigation';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import { ui } from '@/lib/ui';
 import { Locale, languageLabels, languageNames, locales, pathFor, preference } from '@/lib/site';
 
@@ -13,6 +13,7 @@ function save(key: string, value: string) {
 }
 
 export function Languages({ lang }: { lang: Locale }) {
+  const listId = useId();
   const pathname = usePathname();
   const page = pathname.slice(pathFor(lang, '').length);
   const [expanded, setExpanded] = useState(false);
@@ -35,14 +36,14 @@ export function Languages({ lang }: { lang: Locale }) {
         }
       }}>
       <button type="button" aria-label={ui.language[lang] + ' · ' + languageNames[lang]}
-        aria-expanded={expanded} aria-controls="language-list" onClick={() => setExpanded(!expanded)}>
+        aria-expanded={expanded} aria-controls={listId} onClick={() => setExpanded(!expanded)}>
       <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
         <circle cx="12" cy="12" r="10" /><ellipse cx="12" cy="12" rx="4.5" ry="10" /><path d="M2 12h20" />
       </svg>
         {languageLabels[lang]}
         <svg width="12" height="8" viewBox="0 0 12 8" aria-hidden="true"><path d="m1 1 5 5 5-5" fill="none" stroke="currentColor" strokeWidth="1.6" /></svg>
       </button>
-      <div hidden={!expanded} id="language-list">
+      <div hidden={!expanded} className="language-list" id={listId}>
       {locales.map(code => (
         <a key={code} href={pathFor(code, code !== 'ja' && page.startsWith('use-cases/') ? 'use-cases' : page) + (!page && code === 'ja' ? '?lang=ja' : '')}
           hrefLang={code} lang={code}
