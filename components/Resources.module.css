@@ -30,3 +30,7 @@
   .list { grid-template-columns: 1fr; gap: 34px; }
   .list h3 { font-size: 18px; }
 }
+
+@media (max-width:768px) {
+  .feature:lang(ja) h2 { word-break:normal; }
+}

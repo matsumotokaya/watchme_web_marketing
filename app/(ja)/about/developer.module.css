@@ -50,3 +50,8 @@
 @media (max-width: 370px) {
   .links a { padding-inline: 10px; gap: 5px; font-size: 13px; }
 }
+
+@media (max-width:768px) {
+  .profile:lang(ja) > p { word-break:normal; }
+  .profile:lang(ja) > p br { display:none; }
+}

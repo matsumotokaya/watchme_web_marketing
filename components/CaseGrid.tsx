@@ -47,7 +47,7 @@ export function CaseGrid({ items, heading: Heading = "h3" }: { items: Story[]; h
         <p className={s.label}>CASE {item.id}　／　{item.byline}</p>
         <Heading>{item.title.map(line => <span key={line}>{line}</span>)}</Heading>
         <p className={s.summary}>{item.summary}</p>
-        <span className={s.more}>事例を読む　→</span>
+        <span className={s.more}>続きを読む →</span>
       </div>
     </Link>)}
   </div>;

@@ -165,6 +165,7 @@ export default function Header({ lang }: { lang: Locale }) {
               />
             </svg>
           </button>
+          <Languages lang={lang} />
           <div className="mobile-menu-content">
             {menu.map(({ path, label }) => (
               <Link key={path} href={pathFor(lang, path)} className="mobile-nav-link" onClick={closeMobileMenu}>
