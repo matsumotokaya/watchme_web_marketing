@@ -12,7 +12,7 @@ import { createPortal } from 'react-dom';
 const menu = [
   { path: '#features', label: ui.overview },
   { path: 'use-cases', label: ui.cases },
-  { path: '#pricing', label: ui.pricing },
+  { path: 'pricing', label: ui.pricing },
   { path: 'resources', label: ui.resources },
   { path: 'business', label: ui.business },
 ];

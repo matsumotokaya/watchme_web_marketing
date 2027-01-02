@@ -46,7 +46,6 @@ html[lang=en] .lp-unit { font-size:18px; }
 .policy-section a { overflow-wrap:anywhere; }
 @media (min-width:961px) and (max-width:1215px) {
   .lp .lp-phone-wrap::before { right:-32px; }
-  .lp .lp-start-photo { width:44%; }
 }
 html[lang=en] .lp-hero-copy .lp-display { text-wrap:initial; }
 html[lang=en] .lp-hero-copy .lp-display span { text-wrap:balance; }
