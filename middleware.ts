@@ -45,4 +45,4 @@ export function middleware(req: NextRequest) {
   return response;
 }
 
-export const config = { matcher: ['/', '/use-cases/:slug', '/(en|zh-Hant|zh-Hans|ko)/:path*', '/(about|company|contact|guide|faq|business|resources|privacy|terms|use-cases)'] };
+export const config = { matcher: ['/', '/use-cases/:slug', '/(en|zh-Hant|zh-Hans|ko)/:path*', '/(about|company|contact|guide|faq|pricing|business|resources|privacy|terms|use-cases)'] };

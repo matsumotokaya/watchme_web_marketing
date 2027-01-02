@@ -1,3 +1,4 @@
+import Reference from '@/components/Reference';
 import { meta } from '@/lib/site';
 export const metadata = meta('en', 'company', 'Our approach | WatchMe', 'How caring for children with developmental disabilities inspired WatchMe and why each person’s own patterns matter.');
 
@@ -18,11 +19,11 @@ export default function CompanyPage() {
             <p>
               WatchMe makes no diagnosis. It shows the words people used and counts events, such as three instances of scolding, without assuming someone was angry. Families and professionals can explore possible causes together. We want anyone who cares about how they communicate to have a starting point for that conversation.
             </p>
-            <p>
-              Run by the WatchMe Team<br />
-              Email support@hey-watch.me
-            </p>
           </div>
+          <Reference lang="en">
+            Run by the WatchMe Team<br />
+            Email <a href="mailto:support@hey-watch.me">support@hey-watch.me</a>
+          </Reference>
         </div>
       </section>
     </main>

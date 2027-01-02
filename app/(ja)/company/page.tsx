@@ -1,3 +1,4 @@
+import Reference from '@/components/Reference';
 import { meta } from '@/lib/site';
 export const metadata = meta('ja', 'company', '私たちの考え - WatchMe', '比べるのは、その子自身の「いつも」。WatchMe は診断も決めつけもせず、家族の会話を記録として残します。');
 
@@ -6,7 +7,7 @@ export default function CompanyPage() {
     <main className="vision-page">
       <section className="vision-section">
         <div className="vision-container">
-          <h1 className="vision-title">比べるのは、その子自身の「いつも」</h1>
+          <h1 className="vision-title">比べるのは、<wbr />その子自身の<wbr />「いつも」</h1>
 
           <div className="vision-text">
             <p>
@@ -18,11 +19,11 @@ export default function CompanyPage() {
             <p>
               WatchMe は診断をしません。「怒っていた」と決めつけず、「叱責が 3 回」と回数と言葉をそのまま見せます。何が変化の原因なのかを考えるのは、ご家族と専門家です。私たちは、その話し合いの土台になる記録をお届けします。
             </p>
-            <p>
-              運営: WatchMe Team<br />
-              お問い合わせ: support@hey-watch.me
-            </p>
           </div>
+          <Reference lang="ja">
+            運営: WatchMe Team<br />
+            お問い合わせ: <a href="mailto:support@hey-watch.me">support@hey-watch.me</a>
+          </Reference>
         </div>
       </section>
     </main>

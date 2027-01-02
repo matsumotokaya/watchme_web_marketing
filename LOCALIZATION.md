@@ -15,12 +15,14 @@
 ## 翻訳を追加するとき
 
 1. lib/site.ts の locales、OG ロケール、middleware.ts の判定と matcher に追加。繁体字・簡体字は zh-Hant と zh-Hans を分け、文字体系や地域を判定する前に zh に短縮しない。韓国語は ko。
-2. 対応するルートとレイアウト、lib/home-*.ts、lib/pages-*.json、活用事例 JSON、lib/content.ts と lib/stories.ts の対応表、lib/ui.ts の共通 UI の訳を用意。翻訳が揃うまで公開言語に含めない。アプリの対応言語とストア配信地域はサイトの言語と別に確認する。
+2. 対応するルートとレイアウト、lib/home-*.ts、lib/pricing.ts、lib/numbers.ts、lib/pages-*.json、活用事例 JSON、lib/content.ts と lib/stories.ts の対応表、lib/ui.ts の共通 UI の訳を用意。翻訳が揃うまで公開言語に含めない。アプリの対応言語とストア配信地域はサイトの言語と別に確認する。
 3. 新規ページは lib/site.ts の pages にも登録。英語版の App Store バッジは [Apple の配布素材](https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/en-us?releaseDate=0) を使用。
 4. npm run build と npm run start の後、別端末で `node tests/locales.mjs http://localhost:3000` を実行。言語追加時はテストの対象数と期待値も更新。ブラウザで同一ページ・アンカーの切替、言語の再訪・消去、モバイルメニュー、フォーム（API をモック）も確認。
 
 ## 公開前
 
 - 規約とポリシーの原本、アプリ内表示、改定日、翻訳の位置付けを照合。特に音声削除の起算日、共有後の削除例外、外部サービスへの送信、旧研究協力、免責と管轄を確認。
-- 料金の変更は共通の components/Home.tsx、lib/home-ja.ts と lib/home-en.ts、ヘッダー・フッター、各言語のガイド・規約・ポリシーで突き合わせる。
+- 料金は /pricing（components/Pricing.tsx、lib/pricing.ts）だけに書く。変更時は各言語のガイド・規約・ポリシーと突き合わせる。未公開の課金は載せない。旧 /#pricing は components/HomeMotion.tsx が /pricing へ、旧 /#numbers は /company#numbers へ送る。
+- 参考の統計は /company（components/Reference.tsx、lib/numbers.ts）。数字と出典を離さない。
+- トップの画面は lib/home-*.ts と public/images/lp/ の demo_*（アプリのサンプルの記録）、sample_*（レポートの見本）。アプリの画面が変わったら、platform/docs/marketing/showcase-family.md の手順で撮り直す。実在の人の記録は使わない。
 - 公開環境で Cloudflare の通信と Cookie、言語ごとの転送とキャッシュ、ストア配信範囲を再確認。

@@ -1,0 +1,22 @@
+.reference { background: #fff; border-radius: 20px; padding: 36px 40px; color: #1a1a1a; scroll-margin-top: 100px; }
+.label { font-size: 14px; font-weight: 700; color: #007a40; }
+.reference h2 { font-size: 24px; line-height: 1.45; margin: 4px 0 20px; }
+.reference dl { margin: 0; }
+.reference dl > div { display: grid; grid-template-columns: 190px 1fr; gap: 24px; align-items: baseline; padding: 20px 0; border-top: 1px solid #c9cfcb; }
+.reference dt { font-size: 17px; font-weight: 700; }
+.reference dt b { font-size: 44px; line-height: 1; letter-spacing: -.03em; margin-right: 4px; }
+.reference dd { margin: 0; font-size: 16px; line-height: 1.75; }
+.reference small { display: block; margin-top: 4px; font-size: 14px; color: #5b6058; }
+.sources { border-top: 1px solid #c9cfcb; padding-top: 20px; font-size: 13px; line-height: 1.75; color: #5b6058; }
+.contact { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 24px; color: #1a1a1a; }
+.contact p { font-size: 16px; font-weight: 700; line-height: 1.8; }
+.contact p a { color: #006841; }
+.contact > div { display: flex; flex-wrap: wrap; gap: 12px; }
+.contact > div a { padding: 11px 22px; border: 1px solid #1a1a1a; border-radius: 99px; background: #fff; color: #1a1a1a; font-size: 15px; font-weight: 700; text-decoration: none; }
+.contact > div a:hover { background: #1a1a1a; color: #fff; }
+.contact > div a:focus-visible { outline: 3px solid #007a40; outline-offset: 3px; }
+@media (max-width: 768px) {
+  .reference { padding: 26px 20px; }
+  .reference h2 { font-size: 21px; }
+  .reference dl > div { grid-template-columns: 1fr; gap: 8px; }
+}

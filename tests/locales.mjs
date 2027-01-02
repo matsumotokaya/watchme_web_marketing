@@ -3,10 +3,11 @@ import assert from 'node:assert/strict';
 
 const base = process.argv[2] || 'http://localhost:3000';
 const site = 'https://hey-watch.me';
-const routes = ['', 'guide', 'business', 'faq', 'resources', 'contact', 'about', 'company', 'use-cases', 'privacy', 'terms'];
+const routes = ['', 'guide', 'business', 'faq', 'pricing', 'resources', 'contact', 'about', 'company', 'use-cases', 'privacy', 'terms'];
 const prefixes = { ja: '/', en: '/en/', 'zh-Hant': '/zh-Hant/', 'zh-Hans': '/zh-Hans/', ko: '/ko/' };
 const pages = new Map();
 const links = new Set();
+const assets = new Set();
 const sitemap = await (await fetch(base + '/sitemap.xml')).text();
 const details = ['/use-cases/father-son', '/use-cases/couple', '/use-cases/restaurant', '/use-cases/family-support'];
 assert.equal(sitemap.match(/<loc>/g)?.length, routes.length * Object.keys(prefixes).length + details.length);
@@ -43,7 +44,8 @@ for (const page of routes) {
     }
     pages.set(path, html);
     for (const [, href] of html.matchAll(/<a [^>]*href="([^"]+)"/g)) {
-      if (href.startsWith('/') || href.startsWith('#')) links.add(new URL(href, base + path).href);
+      if (href.startsWith('/images/')) assets.add(href);
+      else if (href.startsWith('/') || href.startsWith('#')) links.add(new URL(href, base + path).href);
     }
     if (page) {
       const slash = await fetch(base + path + '/', { redirect: 'manual' });
@@ -55,6 +57,17 @@ for (const page of routes) {
 for (const path of ['/', '/use-cases']) {
   for (const detail of details) assert.ok(pages.get(path).includes('href="' + detail + '"'), path + ' → ' + detail);
 }
+for (const [lang, prefix] of Object.entries(prefixes)) {
+  const home = pages.get(prefix);
+  const order = ['features', 'use-cases', 'insights', 'reports', 'howto', 'start'].map(id => home.indexOf('id="' + id + '"'));
+  assert.ok(order.every((at, i) => at > (order[i - 1] ?? 0)), lang + ' section order ' + order);
+  // Anchors used by old links and the footer. #pricing and #numbers are forwarded in the browser.
+  for (const id of ['before', 'privacy', 'devices', 'pricing']) assert.ok(home.includes('id="' + id + '"'), lang + ' #' + id);
+  assert.ok(!home.includes('Observer') && !home.includes('id="numbers"'), lang);
+  assert.ok(pages.get(prefix + 'company').includes('id="numbers"'), lang);
+  for (const html of pages.values()) assert.ok(!html.includes('href="' + prefix + '#pricing"'), lang);
+}
+for (const src of assets) assert.equal((await fetch(base + src)).status, 200, src);
 for (const href of links) {
   const { pathname, hash } = new URL(href);
   const html = pages.get(pathname) ?? (pathname.endsWith('/') && pages.get(pathname.slice(0, -1)));

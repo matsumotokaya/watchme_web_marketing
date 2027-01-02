@@ -1,8 +1,26 @@
 'use client';
 
 import { useEffect } from 'react';
+import { type Locale, pathFor } from '@/lib/site';
 
-export default function HomeMotion() {
+// Sections that moved to their own page. Old links such as /#pricing still arrive here.
+const moved: Record<string, string> = { '#pricing': 'pricing', '#numbers': 'company#numbers' };
+
+export default function HomeMotion({ lang }: { lang: Locale }) {
+  useEffect(() => {
+    function forward() {
+      const page = moved[location.hash];
+      if (!page) return;
+      const target = new URL(pathFor(lang, page), location.origin);
+      const query = new URLSearchParams(location.search);
+      query.delete('lang');
+      target.search = query.toString();
+      location.replace(target);
+    }
+    forward();
+    window.addEventListener('hashchange', forward);
+    return () => window.removeEventListener('hashchange', forward);
+  }, [lang]);
   useEffect(() => {
     if (!('IntersectionObserver' in window)) return;
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)');

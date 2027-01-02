@@ -2448,6 +2448,9 @@ body > main {
     padding: var(--spacing-3) var(--spacing-6);
 }
 
+/* Japanese titles mark their break points with <wbr>. */
+html:lang(ja) .vision-title { word-break: keep-all; text-wrap: balance; }
+
 .vision-text {
     display: flex;
     flex-direction: column;

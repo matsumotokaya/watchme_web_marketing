@@ -1,4 +1,6 @@
 import Faq, { faqMetadata } from '@/components/Faq';
+import Pricing, { pricingMetadata } from '@/components/Pricing';
+import Reference from '@/components/Reference';
 import Business, { businessMetadata } from '@/components/Business';
 import Resources, { resourceMetadata } from '@/components/Resources';
 import Developer from '@/components/Developer';
@@ -16,6 +18,7 @@ export const generateStaticParams = () => pages.filter(Boolean).map(page => ({ p
 export async function generateMetadata({ params }: Props) {
   const { locale, page } = getRoute(await params);
   if (page === 'faq') return faqMetadata(locale);
+  if (page === 'pricing') return pricingMetadata(locale);
   if (page === 'business') return businessMetadata(locale);
   if (page === 'resources') return resourceMetadata(locale);
   const t = content[locale];
@@ -38,6 +41,7 @@ export default async function LocalizedPage({ params }: Props) {
   const { locale: lang, page } = getRoute(await params);
   const t = content[lang];
   if (page === 'faq') return <Faq lang={lang} />;
+  if (page === 'pricing') return <Pricing lang={lang} />;
   if (page === 'business') return <Business lang={lang} />;
   if (page === 'resources') return <Resources lang={lang} />;
   if (page === 'use-cases') return <Stories lang={lang} />;
@@ -51,8 +55,9 @@ export default async function LocalizedPage({ params }: Props) {
             <div className="vision-text">
               {t[page].body.map(p => <p key={p}>{p}</p>)}
               {page === 'about' && <Developer lang={lang} />}
-              <p>{t.team} · WatchMe Team<br />{t.email} · {email}</p>
+              {page === 'about' && <p>{t.team} · WatchMe Team<br />{t.email} · {email}</p>}
             </div>
+            {page === 'company' && <Reference lang={lang}>{t.team} · WatchMe Team<br />{t.email} · {email}</Reference>}
           </div>
         </section>
       </main>
