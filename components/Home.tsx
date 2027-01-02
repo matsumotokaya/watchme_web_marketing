@@ -4,7 +4,8 @@ import { ui } from '@/lib/ui';
 import { Locale, origin, pathFor } from '@/lib/site';
 import { home as ja } from '@/lib/home-ja';
 import { home as en } from '@/lib/home-en';
-import storiesJa from '@/lib/use-cases.json';
+import { CaseGrid } from './CaseGrid';
+import articles from '@/lib/case-articles.json';
 import storiesEn from '@/lib/use-cases-en.json';
 import { home as hant } from '@/lib/home-zh-Hant';
 import { home as hans } from '@/lib/home-zh-Hans';
@@ -25,7 +26,7 @@ const WAVE = [40, 70, 110, 60, 150, 220, 130, 90, 180, 260, 320, 240, 160, 100, 
 
 export default function Home({ lang }: { lang: Locale }) {
   const t = { ja, en, 'zh-Hant': hant, 'zh-Hans': hans, ko }[lang];
-  const copy = { ja: storiesJa, en: storiesEn, ...stories }[lang];
+  const copy = lang === "ja" ? null : { en: storiesEn, ...stories }[lang];
   const { SCENES, ABOUT, STEPS, BEFORE, VALUES, DATA } = t;
   return (
     <main>
@@ -75,17 +76,22 @@ export default function Home({ lang }: { lang: Locale }) {
                 {t.memory}
               </p>
             </div>
-            <div className="lp-grid2">
-              {copy.cases.map(c => (
-                <Link key={c.id} href={pathFor(lang, 'use-cases#' + c.id)} className="lp-card">
-                  <Image src={`/images/stories/${c.id}.svg`} alt="" width={84} height={84} />
-                  <p className="lp-body">{c.speaker}</p>
-                  <h3 className="lp-h3">{c.title}</h3>
-                  <p className="lp-bodyb">{t.readStory}</p>
-                </Link>
-              ))}
-            </div>
-            <Link className="lp-bodyb" href={pathFor(lang, 'use-cases')}>{t.readBoth}</Link>
+            {copy ? <>
+              <div className="lp-grid2">
+                {copy.cases.map(c => (
+                  <Link key={c.id} href={pathFor(lang, 'use-cases#' + c.id)} className="lp-card">
+                    <Image src={`/images/stories/${c.id}.svg`} alt="" width={84} height={84} />
+                    <p className="lp-body">{c.speaker}</p>
+                    <h3 className="lp-h3">{c.title}</h3>
+                    <p className="lp-bodyb">{t.readStory}</p>
+                  </Link>
+                ))}
+              </div>
+              <Link className="lp-bodyb" href={pathFor(lang, 'use-cases')}>{t.readBoth}</Link>
+            </> : <>
+              <CaseGrid items={articles.slice(0, 3)} />
+              <Link className="lp-bodyb" href="/use-cases">活用事例をすべて見る →</Link>
+            </>}
           </div>
         </section>
 
