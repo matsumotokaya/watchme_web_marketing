@@ -8,7 +8,19 @@ const prefixes = { ja: '/', en: '/en/', 'zh-Hant': '/zh-Hant/', 'zh-Hans': '/zh-
 const pages = new Map();
 const links = new Set();
 const sitemap = await (await fetch(base + '/sitemap.xml')).text();
-assert.equal(sitemap.match(/<loc>/g)?.length, 55);
+const details = ['/use-cases/father-son', '/use-cases/couple', '/use-cases/restaurant'];
+assert.ok(!sitemap.includes('/use-cases/family-support'));
+assert.equal(sitemap.match(/<loc>/g)?.length, routes.length * Object.keys(prefixes).length + details.length);
+for (const path of details) {
+  const res = await fetch(base + path);
+  assert.equal(res.status, 200);
+  const html = (await res.text()).split('<script>self.__next_f')[0];
+  assert.ok(html.includes('さん（') && html.includes('登場人物の名前はすべて仮名'));
+  assert.ok(html.includes('<article') && html.includes('<figcaption'));
+  assert.ok(html.includes('rel="canonical" href="' + site + path + '"'));
+  assert.ok(sitemap.includes('<loc>' + site + path + '</loc>'));
+  pages.set(path, html);
+}
 for (const page of routes) {
   for (const lang of Object.keys(prefixes)) {
     const path = prefixes[lang] + page;
@@ -66,4 +78,4 @@ for (const [path, accept, cookie, expected, ua] of [
   assert.equal(res.status, 200);
   assert.equal(new URL(res.url).pathname, expected, path + ' ' + accept);
 }
-console.log('55 pages, metadata, sitemap, slash redirects, ' + links.size + ' internal links and 24 language checks passed');
+console.log(pages.size + ' pages, metadata, sitemap, slash redirects, ' + links.size + ' internal links and 24 language checks passed');

@@ -44,7 +44,7 @@ export function Languages({ lang }: { lang: Locale }) {
       </button>
       <div hidden={!expanded} id="language-list">
       {locales.map(code => (
-        <a key={code} href={pathFor(code, page) + (!page && code === 'ja' ? '?lang=ja' : '')}
+        <a key={code} href={pathFor(code, code !== 'ja' && page.startsWith('use-cases/') ? 'use-cases' : page) + (!page && code === 'ja' ? '?lang=ja' : '')}
           hrefLang={code} lang={code}
           aria-current={lang === code ? 'page' : undefined}
           onClick={event => {
